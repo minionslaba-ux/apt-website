@@ -358,7 +358,7 @@ html[lang="en"] .stat b{font-stretch:118%}
 .story-steps::before,.story-steps::after{content:"";position:absolute;left:0;top:6px;bottom:6px;width:3px;background:#2a2a2a}
 .story-steps::after{background:var(--y);bottom:auto;height:calc((100% - 12px) * var(--p));transition:height .15s linear}
 .story-steps li{padding:10px 0}
-.story-steps button{background:none;border:0;color:#6f6f6a;font:inherit;display:flex;align-items:baseline;gap:14px;cursor:pointer;padding:0;text-align:left;transition:color .3s}
+.story-steps button{min-height:40px;background:none;border:0;color:#6f6f6a;font:inherit;display:flex;align-items:baseline;gap:14px;cursor:pointer;padding:0;text-align:left;transition:color .3s}
 .story-steps b{font-size:clamp(1.15rem,1.8vw,1.45rem);font-weight:800;letter-spacing:-.01em}
 .st-n{font-size:.85rem;font-weight:700;font-variant-numeric:tabular-nums}
 .story-steps p{font-size:.97rem;max-width:42ch;padding-left:36px;margin-top:4px;color:#8f8f89;transition:color .3s}
@@ -435,8 +435,101 @@ html[lang="en"] .stat b{font-stretch:118%}
 }
 @media (min-width:901px) and (max-height:900px){.story-steps li{padding:6px 0}.story.js .story-steps li:not(.on) p{display:none}.story-text h2{font-size:clamp(1.8rem,3vw,2.5rem)}}
 @media (prefers-reduced-motion:reduce){.tilt{transition:none}.works-track{scroll-behavior:auto}}
+
+/* language: hide until Georgian text is in place (failsafe after 1.2s) */
+html.lang-wait body{opacity:0;animation:langShow 0s 1.2s forwards}
+@keyframes langShow{to{opacity:1}}
+.eyebrow-dark{color:var(--red)}
+
+/* 3D box */
+.boxsec{background:var(--bed);overflow:hidden}
+.boxsec-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:center}
+.box-hint{margin-top:1.4rem;font-weight:700;font-size:.95rem;display:flex;align-items:center;gap:10px}
+.box-hint::before{content:"";width:28px;height:3px;background:var(--ink)}
+.box-stage{--s:200px;height:520px;display:flex;align-items:center;justify-content:center;perspective:1100px;cursor:grab;touch-action:pan-y;position:relative;user-select:none}
+.box-stage:active{cursor:grabbing}
+.box3d{width:var(--s);height:var(--s);position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx,-24deg)) rotateY(var(--ry,-35deg))}
+.bx{position:absolute;width:var(--s);height:var(--s);transform-style:preserve-3d}
+.sd{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center}
+.sd.in{transform:rotateY(180deg);background:#efe9dc;outline:1px dashed rgba(20,20,20,.35);outline-offset:-1px}
+.sd.out{background:var(--green)}
+.base{left:0;top:0;transform:translateY(calc(var(--s) / 2)) rotateX(-90deg)}
+.base>.sd.out{background:#155c26}
+.f-front{left:0;top:100%;transform-origin:50% 0;transform:rotateX(calc(var(--f) * -90deg))}
+.f-back{left:0;bottom:100%;transform-origin:50% 100%;transform:rotateX(calc(var(--f) * 90deg))}
+.f-left{right:100%;top:0;transform-origin:100% 50%;transform:rotateY(calc(var(--f) * -90deg))}
+.f-right{left:100%;top:0;transform-origin:0 50%;transform:rotateY(calc(var(--f) * 90deg))}
+.f-lid{left:0;bottom:100%;transform-origin:50% 100%;transform:rotateX(calc(var(--l) * 90deg))}
+.f-left>.sd.out,.f-right>.sd.out{background:#18692c}
+.f-lid>.sd.out{background:#22883a}
+.bx-mark{width:46%;height:auto}
+.bx-logo{width:78%;height:auto}
+.bx-stripe{position:absolute;left:0;right:0;top:18%;height:10%;background:#fff;opacity:.9}
+.bx-stripe-b{top:auto;bottom:12%;height:6%}
+.bx-dl{position:absolute;inset:14%;border:2px dashed rgba(255,255,255,.35)}
+.box-shadow{position:absolute;left:50%;bottom:70px;width:340px;height:60px;margin-left:-170px;background:radial-gradient(closest-side,rgba(0,0,0,.25),transparent);pointer-events:none}
+
+/* finish configurator */
+.finish{background:#fff;overflow:hidden}
+.finish-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:22px}
+.chips-l{width:100%;font-size:.85rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+html[lang="ka"] .chips-l{letter-spacing:.02em}
+.chip{min-height:44px;padding:0 18px;border:2px solid var(--line);background:#fff;font:600 .95rem var(--font);color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.fn-note{margin-top:22px;color:var(--muted);min-height:3.2em;max-width:46ch}
+.card-stage{perspective:1200px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:440px;position:relative}
+@property --gx{syntax:"<number>";inherits:true;initial-value:40}
+.bcard{--gx:40;--ink:#141414;--pp:#fafaf7;position:relative;width:min(100%,500px);aspect-ratio:85/55;background:var(--pp);border-radius:6px;transform:rotateX(var(--tx,8deg)) rotateY(var(--ty,-14deg));transform-style:preserve-3d;transition:background .4s;box-shadow:0 1px 0 rgba(0,0,0,.06),0 30px 60px -20px rgba(0,0,0,.35);overflow:hidden;color:var(--ink)}
+.bcard[data-paper="kraft"]{--pp:#b88d5c;--ink:#2a1b0e}
+.bcard[data-paper="black"]{--pp:#151515;--ink:#efefe9}
+.bc-tex{position:absolute;inset:0;opacity:0;transition:opacity .4s;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .2  0 0 0 0 .12  0 0 0 0 .05  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.bcard[data-paper="kraft"] .bc-tex{opacity:.55}
+.bcard[data-fin="soft"] .bc-tex{opacity:.18}
+.bcard[data-paper="kraft"][data-fin="soft"] .bc-tex{opacity:.6}
+.bc-logo,.bc-mask{position:absolute;left:8%;top:14%;width:26%;aspect-ratio:1;object-fit:contain}
+.bc-w{display:none}
+.bcard[data-paper="black"] .bc-c{display:none}
+.bcard[data-paper="black"] .bc-w{display:block}
+.bc-mask{-webkit-mask:url(assets/mark-t.png) center/contain no-repeat;mask:url(assets/mark-t.png) center/contain no-repeat;opacity:0;transition:opacity .4s}
+.bc-txt{position:absolute;left:8%;right:8%;bottom:11%;display:grid;gap:2px;font-size:clamp(.62rem,1.6vw,.85rem);font-weight:500;letter-spacing:.01em}
+.bc-name{font-size:clamp(1rem,2.7vw,1.5rem);font-weight:800;line-height:1.05;letter-spacing:-.01em;margin-bottom:10px;font-stretch:118%}
+.bc-gloss{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent calc(var(--gx) * 1% - 30%),rgba(255,255,255,.22) calc(var(--gx) * 1%),transparent calc(var(--gx) * 1% + 30%))}
+/* foil */
+.bcard[data-fin="foil"] .bc-logo{opacity:0}
+.bcard[data-fin="foil"] .bc-mask,.bcard[data-fin="foil"] .bc-name{background:linear-gradient(115deg,#7a5a17 0%,#c9a23e calc(var(--gx) * 1% - 22%),#fff4bf calc(var(--gx) * 1%),#c9a23e calc(var(--gx) * 1% + 18%),#6e5013 100%)}
+.bcard[data-fin="foil"] .bc-mask{opacity:1}
+.bcard[data-fin="foil"] .bc-name{-webkit-background-clip:text;background-clip:text;color:transparent}
+/* spot UV: glossy varnish only on the logo and the name */
+.bcard[data-fin="uv"] .bc-mask{opacity:1;background:linear-gradient(115deg,transparent calc(var(--gx) * 1% - 14%),rgba(255,255,255,.95) calc(var(--gx) * 1%),transparent calc(var(--gx) * 1% + 14%))}
+.bcard[data-fin="uv"][data-paper="black"] .bc-w{opacity:0}
+.bcard[data-fin="uv"][data-paper="black"] .bc-mask{background:linear-gradient(115deg,#1c1c1c calc(var(--gx) * 1% - 16%),#9a9a96 calc(var(--gx) * 1%),#1c1c1c calc(var(--gx) * 1% + 16%))}
+.bcard[data-fin="uv"] .bc-name{background:linear-gradient(115deg,var(--ink) calc(var(--gx) * 1% - 12%),#fff calc(var(--gx) * 1%),var(--ink) calc(var(--gx) * 1% + 12%));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bcard[data-fin="uv"][data-paper="black"] .bc-name{background:linear-gradient(115deg,#262626 calc(var(--gx) * 1% - 14%),#bdbdb8 calc(var(--gx) * 1%),#262626 calc(var(--gx) * 1% + 14%));-webkit-background-clip:text;background-clip:text}
+.bcard[data-fin="uv"] .bc-gloss,.bcard[data-fin="soft"] .bc-gloss{opacity:0}
+/* soft-touch: matte, velvety, no reflections */
+.bcard[data-fin="soft"]{box-shadow:0 1px 0 rgba(0,0,0,.04),0 24px 50px -24px rgba(0,0,0,.3)}
+.bcard[data-fin="soft"] .bc-txt,.bcard[data-fin="soft"] .bc-logo{opacity:.88}
+.card-shadow{width:70%;height:30px;margin-top:26px;background:radial-gradient(closest-side,rgba(0,0,0,.18),transparent)}
+html.motion .card-stage:not(.touched) .bcard{animation:sway 7s ease-in-out infinite alternate}
+@keyframes sway{0%{--gx:15;transform:rotateX(10deg) rotateY(-18deg)}100%{--gx:85;transform:rotateX(4deg) rotateY(12deg)}}
+.bcard{transition:background .4s,transform .25s ease-out}
+
+/* magnetic buttons */
+.btn.mag{transition:background .2s,color .2s,border-color .2s,translate .35s cubic-bezier(.2,.7,.2,1)}
+.works-nav button.mag,.scroller button.mag{transition:border-color .2s,background .2s,opacity .2s,translate .35s cubic-bezier(.2,.7,.2,1)}
+
+@media (max-width:900px){
+  .boxsec-grid,.finish-grid{grid-template-columns:1fr;gap:28px}
+  .box-stage{--s:150px;height:400px}
+  .box-shadow{bottom:50px;width:260px;margin-left:-130px}
+  .card-stage{min-height:0;padding:10px 0}
+}
+@media (max-width:560px){.box-stage{--s:120px;height:330px}.box-shadow{bottom:40px}.chip{padding:0 14px;font-size:.9rem}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
+<script>try{if(localStorage.getItem("apt-lang")==="ka"){document.documentElement.lang="ka";document.documentElement.classList.add("lang-wait")}}catch(e){}</script>
 </head>
 <body>
 
@@ -536,6 +629,33 @@ html[lang="en"] .stat b{font-stretch:118%}
   </section>
 
 
+  <section class="finish" id="finish" aria-labelledby="fn-h">
+    <div class="wrap finish-grid">
+      <div class="finish-text">
+        <p class="eyebrow eyebrow-dark" data-i18n="fn.eye">Try a finish</p>
+        <h2 id="fn-h" data-i18n="fn.h">See the card before it is printed</h2>
+        <p class="lead" data-i18n="fn.lead">Pick a paper and a finish. Move the pointer over the card, or tilt it, to see how the light plays on it.</p>
+        <div class="chips" role="group" data-i18n-aria="fn.paper" aria-label="Paper"><span class="chips-l" data-i18n="fn.paper">Paper</span><button type="button" class="chip on" data-paper="white" aria-pressed="true" data-i18n="fn.p.white">Coated white</button><button type="button" class="chip" data-paper="kraft" aria-pressed="false" data-i18n="fn.p.kraft">Kraft</button><button type="button" class="chip" data-paper="black" aria-pressed="false" data-i18n="fn.p.black">Black</button></div>
+        <div class="chips" role="group" data-i18n-aria="fn.fin" aria-label="Finish"><span class="chips-l" data-i18n="fn.fin">Finish</span><button type="button" class="chip" data-fin="none" aria-pressed="false" data-i18n="fn.f.none">Print only</button><button type="button" class="chip on" data-fin="foil" aria-pressed="true" data-i18n="fn.f.foil">Gold foil</button><button type="button" class="chip" data-fin="uv" aria-pressed="false" data-i18n="fn.f.uv">Spot UV</button><button type="button" class="chip" data-fin="soft" aria-pressed="false" data-i18n="fn.f.soft">Soft-touch</button></div>
+        <p class="fn-note" id="fnNote" aria-live="polite">Metallic foil pressed with heat. It catches the light and makes a logo look expensive.</p>
+      </div>
+      <div class="card-stage" id="cardStage">
+        <div class="bcard" id="bcard" data-paper="white" data-fin="foil" role="img" data-i18n-aria="fn.card" aria-label="Business card preview">
+          <div class="bc-tex"></div>
+          <img class="bc-logo bc-c" src="assets/mark-t.png" alt="">
+          <img class="bc-logo bc-w" src="assets/mark-white.png" alt="">
+          <div class="bc-mask"></div>
+          <div class="bc-txt">
+            <b class="bc-name">Advanced Printing<br>Technology</b>
+            <span>+995 591 99 05 35</span><span>info@apt-print.com</span><span>apt-print.com</span>
+          </div>
+          <div class="bc-gloss"></div>
+        </div>
+        <div class="card-shadow"></div>
+      </div>
+    </div>
+  </section>
+
   <section class="story dark" id="story" data-stage="2" aria-labelledby="st-h">
     <div class="story-pin">
       <div class="wrap story-grid">
@@ -558,6 +678,30 @@ html[lang="en"] .stat b{font-stretch:118%}
     </div>
     <ul class="works-track" id="worksTrack" tabindex="0" data-i18n-aria="w.h" aria-label="Made on our presses"><li class="work" style="--a:#1F2FCF"><div class="work-pic"><svg viewBox="0 0 320 220" aria-hidden="true"><g transform="rotate(-14 160 120)"><rect x="70" y="70" width="170" height="100" fill="#141414"/><image href="assets/mark-white.png" x="86" y="84" width="40" height="42"/></g><g transform="rotate(-4 160 120)"><rect x="76" y="62" width="170" height="100" fill="#1F2FCF"/><image href="assets/mark-white.png" x="92" y="76" width="40" height="42"/><rect x="92" y="134" width="90" height="5" fill="#fff" opacity=".6"/></g><g transform="rotate(7 160 120)"><rect x="84" y="56" width="170" height="100" fill="#fff"/><image href="assets/logo-t.png" x="98" y="68" width="105" height="35"/><rect x="100" y="118" width="96" height="5" fill="#cfcfc8"/><rect x="100" y="128" width="64" height="5" fill="#cfcfc8"/><rect x="84" y="150" width="170" height="6" fill="#D6262D"/></g></svg></div><div class="work-body"><span class="work-tag" data-i18n="w1.tag">Digital</span><h3 data-i18n="w1.t">Business cards</h3><p data-i18n="w1.d">350 g/m², soft-touch lamination, spot UV</p></div></li><li class="work" style="--a:#D6262D"><div class="work-pic"><svg viewBox="0 0 320 220" aria-hidden="true"><path d="M58 40l70 14v150l-70-14z" fill="#f4f4ef"/><path d="M128 54l70-14v150l-70 14z" fill="#fff"/><path d="M198 40l70 14v150l-70-14z" fill="#e9e9e3"/><path d="M128 54l70-14v54l-70 14z" fill="#D6262D"/><image href="assets/mark-white.png" x="146" y="58" width="30" height="31"/><path d="M140 124l46 -9" stroke="#bdbdb6" stroke-width="4"/><path d="M140 138l46 -9" stroke="#bdbdb6" stroke-width="4"/><path d="M140 152l46 -9" stroke="#bdbdb6" stroke-width="4"/><path d="M140 166l46 -9" stroke="#bdbdb6" stroke-width="4"/><path d="M72 74l42 8" stroke="#cfcfc8" stroke-width="4"/><path d="M72 90l42 8" stroke="#cfcfc8" stroke-width="4"/><path d="M72 106l42 8" stroke="#cfcfc8" stroke-width="4"/><path d="M72 122l42 8" stroke="#cfcfc8" stroke-width="4"/><path d="M72 138l42 8" stroke="#cfcfc8" stroke-width="4"/><path d="M72 154l42 8" stroke="#cfcfc8" stroke-width="4"/><path d="M212 66l42 8" stroke="#c4c4bd" stroke-width="4"/><path d="M212 82l42 8" stroke="#c4c4bd" stroke-width="4"/><path d="M212 98l42 8" stroke="#c4c4bd" stroke-width="4"/><path d="M212 114l42 8" stroke="#c4c4bd" stroke-width="4"/><path d="M212 130l42 8" stroke="#c4c4bd" stroke-width="4"/><path d="M212 146l42 8" stroke="#c4c4bd" stroke-width="4"/></svg></div><div class="work-body"><span class="work-tag" data-i18n="w2.tag">Digital</span><h3 data-i18n="w2.t">Restaurant menu</h3><p data-i18n="w2.d">Tri-fold, 300 g/m², matt lamination</p></div></li><li class="work" style="--a:#1E7A33"><div class="work-pic"><svg viewBox="0 0 320 220" aria-hidden="true"><path d="M160 30l90 40-90 40-90-40z" fill="#3a9a52"/><path d="M70 70v90l90 40v-90z" fill="#1E7A33"/><path d="M250 70v90l-90 40v-90z" fill="#155c26"/><image href="assets/mark-white.png" x="92" y="104" width="46" height="48" transform="skewY(24)" transform-origin="92 104"/><path d="M160 30l90 40" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><path d="M196 46l-90 40" stroke="#fff" stroke-opacity=".5" stroke-width="10"/></svg></div><div class="work-body"><span class="work-tag" data-i18n="w3.tag">Packaging</span><h3 data-i18n="w3.t">Product box</h3><p data-i18n="w3.d">Folding carton, full colour, die-cut</p></div></li><li class="work" style="--a:#D6262D"><div class="work-pic"><svg viewBox="0 0 320 220" aria-hidden="true"><rect x="64" y="40" width="92" height="22" rx="4" fill="#3a3a3a"/><path d="M58 70q0-8 8-8h88q8 0 8 8v120q0 10-10 10h-84q-10 0-10-10z" fill="#ececE6"/><rect x="58" y="96" width="104" height="70" fill="#D6262D"/><image href="assets/mark-white.png" x="92" y="104" width="36" height="38"/><rect x="74" y="150" width="72" height="5" fill="#fff" opacity=".7"/><circle cx="230" cy="140" r="56" fill="#fff"/><circle cx="230" cy="140" r="22" fill="#d9d9d3"/><circle cx="230" cy="140" r="12" fill="#2a2a2a"/><path d="M230 84h60v40" fill="none" stroke="#fff" stroke-width="10"/><circle cx="274.0" cy="140.0" r="7" fill="#D6262D"/><circle cx="261.1" cy="171.1" r="7" fill="#D6262D"/><circle cx="230.0" cy="184.0" r="7" fill="#D6262D"/><circle cx="198.9" cy="171.1" r="7" fill="#D6262D"/><circle cx="186.0" cy="140.0" r="7" fill="#D6262D"/><circle cx="198.9" cy="108.9" r="7" fill="#D6262D"/><circle cx="230.0" cy="96.0" r="7" fill="#D6262D"/><circle cx="261.1" cy="108.9" r="7" fill="#D6262D"/></svg></div><div class="work-body"><span class="work-tag" data-i18n="w4.tag">Labels</span><h3 data-i18n="w4.t">Labels on a roll</h3><p data-i18n="w4.d">Self-adhesive paper or film, any shape</p></div></li><li class="work" style="--a:#1F2FCF"><div class="work-pic"><svg viewBox="0 0 320 220" aria-hidden="true"><rect x="118" y="18" width="84" height="176" fill="#fff"/><rect x="118" y="18" width="84" height="74" fill="#1F2FCF"/><circle cx="182" cy="40" r="26" fill="#00A3E0" opacity=".6"/><image href="assets/mark-white.png" x="134" y="32" width="40" height="42"/><rect x="128" y="104" width="64" height="10" fill="#141414"/><rect x="128" y="122" width="64" height="5" fill="#cfcfc8"/><rect x="128" y="132" width="44" height="5" fill="#cfcfc8"/><rect x="128" y="160" width="40" height="14" fill="#D6262D"/><rect x="108" y="194" width="104" height="12" fill="#5a5a55"/><path d="M118 206l-10 8M202 206l10 8" stroke="#5a5a55" stroke-width="4"/></svg></div><div class="work-body"><span class="work-tag" data-i18n="w5.tag">Large format</span><h3 data-i18n="w5.t">Roll-up banner</h3><p data-i18n="w5.d">85×200 cm, print and stand</p></div></li><li class="work" style="--a:#141414"><div class="work-pic"><svg viewBox="0 0 320 220" aria-hidden="true"><path d="M160 50l-96-14v150l96 14z" fill="#fff"/><path d="M160 50l96-14v150l-96 14z" fill="#f1f1ec"/><path d="M150 62l-74-10v60l74 10z" fill="#141414"/><image href="assets/mark-white.png" x="96" y="66" width="30" height="31"/><path d="M170 62l74-10v60l-74 10z" fill="#FFE100"/><circle cx="208" cy="80" r="18" fill="#E6007E" opacity=".9"/><path d="M80 130l66 9" stroke="#cfcfc8" stroke-width="4"/><path d="M80 142l66 9" stroke="#cfcfc8" stroke-width="4"/><path d="M80 154l66 9" stroke="#cfcfc8" stroke-width="4"/><path d="M80 166l66 9" stroke="#cfcfc8" stroke-width="4"/><path d="M174 139l66 -9" stroke="#cfcfc8" stroke-width="4"/><path d="M174 151l66 -9" stroke="#cfcfc8" stroke-width="4"/><path d="M174 163l66 -9" stroke="#cfcfc8" stroke-width="4"/><path d="M174 175l66 -9" stroke="#cfcfc8" stroke-width="4"/><path d="M160 50v150" stroke="#bdbdb6" stroke-width="2"/></svg></div><div class="work-body"><span class="work-tag" data-i18n="w6.tag">Offset</span><h3 data-i18n="w6.t">Catalogue</h3><p data-i18n="w6.d">Saddle-stitched or perfect-bound, offset</p></div></li></ul>
     <div class="wrap"><div class="works-bar"><i id="worksBar"></i></div></div>
+  </section>
+
+  <section class="boxsec" id="packaging" aria-labelledby="bx-h">
+    <div class="wrap boxsec-grid">
+      <div class="boxsec-text">
+        <p class="eyebrow eyebrow-dark" data-i18n="bx.eye">Packaging</p>
+        <h2 id="bx-h" data-i18n="bx.h">Boxes that hold your brand together</h2>
+        <p class="lead" data-i18n="bx.lead">Folding cartons, mailer boxes and gift packaging, die-cut to your size and printed in full colour. We make a sample first so you can hold it before the run.</p>
+        <p class="box-hint" data-i18n="bx.hint">Scroll to fold it, drag to turn it</p>
+      </div>
+      <div class="box-stage" id="boxStage" aria-hidden="true">
+        <div class="box3d" id="box3d" style="--f:1;--l:1">
+          <div class="bx base"><div class="sd out"><span class="bx-dl"></span></div><div class="sd in"></div>
+            <div class="bx f-front"><div class="sd out"><span class="bx-stripe"></span></div><div class="sd in"></div></div>
+            <div class="bx f-left"><div class="sd out"><span class="bx-stripe"></span></div><div class="sd in"></div></div>
+            <div class="bx f-right"><div class="sd out"><span class="bx-stripe"></span></div><div class="sd in"></div></div>
+            <div class="bx f-back"><div class="sd out"><img src="assets/mark-white.png" alt="" class="bx-mark"><span class="bx-stripe bx-stripe-b"></span></div><div class="sd in"></div>
+              <div class="bx f-lid"><div class="sd out"><img src="assets/logo-white.png" alt="" class="bx-logo"></div><div class="sd in"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="box-shadow"></div>
+      </div>
+    </div>
   </section>
 
   <section id="process">
@@ -798,6 +942,27 @@ const T = {
     "w6.t":"Catalogue",
     "w6.d":"Saddle-stitched or perfect-bound, offset",
     "w6.tag":"Offset",
+    "bx.eye":"Packaging",
+    "bx.h":"Boxes that hold your brand together",
+    "bx.lead":"Folding cartons, mailer boxes and gift packaging, die-cut to your size and printed in full colour. We make a sample first so you can hold it before the run.",
+    "bx.hint":"Scroll to fold it, drag to turn it",
+    "fn.eye":"Try a finish",
+    "fn.h":"See the card before it is printed",
+    "fn.lead":"Pick a paper and a finish. Move the pointer over the card, or tilt it, to see how the light plays on it.",
+    "fn.paper":"Paper",
+    "fn.fin":"Finish",
+    "fn.p.white":"Coated white",
+    "fn.p.kraft":"Kraft",
+    "fn.p.black":"Black",
+    "fn.f.none":"Print only",
+    "fn.f.foil":"Gold foil",
+    "fn.f.uv":"Spot UV",
+    "fn.f.soft":"Soft-touch",
+    "fn.d.none":"Clean full-colour print with no extra finish. The fastest and most affordable option.",
+    "fn.d.foil":"Metallic foil pressed with heat. It catches the light and makes a logo look expensive.",
+    "fn.d.uv":"A glossy raised varnish on chosen elements only. Matte card, shiny logo: you see it and feel it.",
+    "fn.d.soft":"A velvety matte lamination. No glare, a warm touch, and it hides fingerprints.",
+    "fn.card":"Business card preview",
     "tk.items":"Business cards|Flyers|Brochures|Catalogues|Menus|Labels|Stickers|Boxes|Banners|Roll-ups|Posters|Invitations|Letterheads|Certificates",
     "sc.down":"Next section",
     "pp.link":"Privacy Policy",
@@ -929,6 +1094,27 @@ const T = {
     "w6.t":"კატალოგი",
     "w6.d":"სამაგრით ან წებოვანი აკინძვით, ოფსეტური",
     "w6.tag":"ოფსეტური",
+    "bx.eye":"შეფუთვა",
+    "bx.h":"ყუთები, რომლებიც თქვენს ბრენდს ინახავს",
+    "bx.lead":"დასაკეცი ყუთები, საფოსტო და სასაჩუქრე შეფუთვა — თქვენს ზომაზე ამოჭრილი და სრულ ფერში დაბეჭდილი. ჯერ ვამზადებთ ნიმუშს, რომ ტირაჟამდე ხელში დაიჭიროთ.",
+    "bx.hint":"ჩამოსქროლეთ ასაწყობად, გადაათრიეთ მოსატრიალებლად",
+    "fn.eye":"სცადეთ დამუშავება",
+    "fn.h":"ნახეთ ბარათი დაბეჭდვამდე",
+    "fn.lead":"აირჩიეთ ქაღალდი და დამუშავება. გადაატარეთ კურსორი ბარათს ან დახარეთ, რომ ნახოთ, როგორ ეცემა მას სინათლე.",
+    "fn.paper":"ქაღალდი",
+    "fn.fin":"დამუშავება",
+    "fn.p.white":"თეთრი ცარციანი",
+    "fn.p.kraft":"კრაფტი",
+    "fn.p.black":"შავი",
+    "fn.f.none":"მხოლოდ ბეჭდვა",
+    "fn.f.foil":"ოქროს ფოლგა",
+    "fn.f.uv":"შერჩევითი ლაქი",
+    "fn.f.soft":"Soft-touch",
+    "fn.d.none":"სუფთა სრულფეროვანი ბეჭდვა დამატებითი დამუშავების გარეშე. ყველაზე სწრაფი და ხელმისაწვდომი ვარიანტი.",
+    "fn.d.foil":"მეტალიკური ფოლგა, დაწნეხილი სითბოთი. ირეკლავს სინათლეს და ლოგოს ძვირფას იერს აძლევს.",
+    "fn.d.uv":"პრიალა ამობურცული ლაქი მხოლოდ შერჩეულ ელემენტებზე. მქრქალი ბარათი, პრიალა ლოგო — ჩანს და იგრძნობა.",
+    "fn.d.soft":"ხავერდოვანი მქრქალი ლამინაცია. არ ბრწყინავს, სასიამოვნოა შეხებით და არ ტოვებს თითის ანაბეჭდებს.",
+    "fn.card":"სავიზიტო ბარათის ნიმუში",
     "tk.items":"სავიზიტოები|ფლაერები|ბროშურები|კატალოგები|მენიუები|ეტიკეტები|სტიკერები|ყუთები|ბანერები|როლაპები|პოსტერები|მოსაწვევები|ბლანკები|სერტიფიკატები",
     "sc.down":"შემდეგი განყოფილება",
     "pp.link":"კონფიდენციალურობა",
@@ -959,9 +1145,25 @@ function setLang(l){
   document.querySelectorAll("[data-i18n-aria]").forEach(e=>{e.setAttribute("aria-label",d[e.dataset.i18nAria]);e.title=d[e.dataset.i18nAria]});
   document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("active",b.dataset.lang===l));
   if(window.buildTicker) buildTicker(l);
+  if(window.onLang) onLang(l);
+  document.documentElement.classList.remove("lang-wait");
   try{localStorage.setItem("apt-lang",l)}catch(e){}
 }
-document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+// switch language with a short cross-fade of the translated text, so nothing jumps
+let langBusy=false;
+const switchLang=l=>{
+  if(langBusy||document.documentElement.lang===l) return;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches||!document.body.animate){setLang(l);return}
+  langBusy=true;
+  const els=[...document.querySelectorAll("[data-i18n],[data-i18n-html],#ticker,#fnNote")].filter(e=>e.getClientRects().length);
+  Promise.all(els.map(e=>e.animate([{opacity:1},{opacity:0}],{duration:140,fill:"forwards",easing:"ease-in"}).finished)).then(()=>{
+    setLang(l);
+    els.forEach(e=>e.getAnimations().forEach(a=>a.cancel()));
+    els.forEach(e=>e.animate([{opacity:0,transform:"translateY(4px)"},{opacity:1,transform:"none"}],{duration:220,easing:"ease-out"}));
+    langBusy=false;
+  });
+};
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>switchLang(b.dataset.lang));
 const menu=document.getElementById("menu"), burger=document.getElementById("burger");
 const setMenu=open=>{menu.classList.toggle("open",open);burger.setAttribute("aria-expanded",open);burger.textContent=open?"✕":"☰"};
 burger.onclick=e=>{e.stopPropagation();setMenu(!menu.classList.contains("open"))};
@@ -1059,6 +1261,89 @@ const c0=getConsent(); if(c0==="granted") loadMap(); else if(c0!=="denied") ck.c
       bar.style.width=(f*100)+"%";bar.style.left=(max>0?track.scrollLeft/max*(100-f*100):0)+"%";
       prev.disabled=track.scrollLeft<=2;next.disabled=track.scrollLeft>=max-2};
     track.addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd();
+  }
+}
+
+// Box, finish configurator, magnetic buttons, smooth wheel scrolling
+{
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine=matchMedia("(hover:hover) and (pointer:fine)").matches;
+  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+
+  // --- 3D box: folds with scroll, turns with drag ---
+  const stage=document.getElementById("boxStage"), box=document.getElementById("box3d");
+  if(stage&&box){
+    let dragX=0,dragY=0,auto=0,fold=1;
+    const render=()=>{box.style.setProperty("--ry",(-35+auto+dragX)+"deg");box.style.setProperty("--rx",clamp(-24+dragY,-65,-12)+"deg")};
+    const onScroll=()=>{
+      if(reduce) return;
+      const r=stage.getBoundingClientRect(),vh=innerHeight;
+      const a=vh*.8, z=vh*.45-r.height/2;
+      const p=clamp((a-r.top)/(a-z),0,1);
+      fold=clamp(p/.7,0,1);
+      box.style.setProperty("--f",(1-Math.pow(1-fold,2)).toFixed(3));
+      box.style.setProperty("--l",clamp((p-.62)/.38,0,1).toFixed(3));
+      auto=p*50;render();
+    };
+    addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);onScroll();
+    let sx=0,sy=0,bx=0,by=0,drag=false;
+    stage.addEventListener("pointerdown",e=>{drag=true;sx=e.clientX;sy=e.clientY;bx=dragX;by=dragY;stage.setPointerCapture(e.pointerId)});
+    stage.addEventListener("pointermove",e=>{if(!drag) return;dragX=bx+(e.clientX-sx)*.5;dragY=by-(e.clientY-sy)*.4;render()});
+    const end=()=>{drag=false};
+    stage.addEventListener("pointerup",end);stage.addEventListener("pointercancel",end);
+    render();
+  }
+
+  // --- finish configurator ---
+  const card=document.getElementById("bcard"), cst=document.getElementById("cardStage"), note=document.getElementById("fnNote");
+  if(card){
+    const lang=()=>document.documentElement.lang==="ka"?"ka":"en";
+    const upd=()=>{note.textContent=T[lang()]["fn.d."+card.dataset.fin]};
+    document.querySelectorAll("[data-paper],[data-fin]").forEach(b=>{if(b===card) return;
+      b.addEventListener("click",()=>{const k=b.dataset.paper?"paper":"fin";
+        document.querySelectorAll(`.chip[data-${k}]`).forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b)});
+        card.dataset[k]=b.dataset[k];upd()})});
+    window.onLang=upd;upd();
+    if(!reduce){
+      const move=(x,y)=>{cst.classList.add("touched");card.style.setProperty("--tx",(-y*16)+"deg");card.style.setProperty("--ty",(x*22)+"deg");card.style.setProperty("--gx",(50+x*70).toFixed(1));card.style.transform=""};
+      cst.addEventListener("pointermove",e=>{const r=card.getBoundingClientRect();move(clamp((e.clientX-r.left)/r.width-.5,-.7,.7),clamp((e.clientY-r.top)/r.height-.5,-.7,.7))});
+      // phones: tilt the phone to move the light (only if the browser gives orientation without asking)
+      addEventListener("deviceorientation",e=>{if(e.gamma==null||fine) return;move(clamp(e.gamma/40,-.6,.6),clamp((e.beta-45)/50,-.6,.6))},{passive:true});
+    }
+  }
+
+  // --- magnetic buttons ---
+  if(fine&&!reduce){
+    document.querySelectorAll(".hero .btn, #quote .btn, .map-ph .btn, .works-nav button").forEach(el=>{
+      el.classList.add("mag");
+      const R=60;
+      el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect();
+        const x=(e.clientX-(r.left+r.width/2))*.3, y=(e.clientY-(r.top+r.height/2))*.4;
+        el.style.translate=`${clamp(x,-R/4,R/4)}px ${clamp(y,-R/5,R/5)}px`});
+      el.addEventListener("pointerleave",()=>{el.style.translate=""});
+    });
+  }
+
+  // --- smooth wheel scrolling (mouse/trackpad on desktop only) ---
+  if(fine&&!reduce){
+    let target=scrollY,cur=scrollY,running=false;
+    const max=()=>document.documentElement.scrollHeight-innerHeight;
+    const tick=()=>{cur+=(target-cur)*.12;
+      if(Math.abs(target-cur)<.5){cur=target;running=false}
+      scrollTo({top:cur,behavior:"instant"});
+      if(running) requestAnimationFrame(tick)};
+    addEventListener("wheel",e=>{
+      if(e.ctrlKey||e.defaultPrevented||Math.abs(e.deltaX)>Math.abs(e.deltaY)) return;
+      if(e.target.closest&&e.target.closest("textarea,select,iframe,.map,.nav ul.open")) return;
+      e.preventDefault();
+      if(!running){target=scrollY;cur=scrollY}
+      const d=e.deltaY*(e.deltaMode===1?40:e.deltaMode===2?innerHeight:1);
+      target=clamp(target+d,0,max());
+      if(!running){running=true;requestAnimationFrame(tick)}
+    },{passive:false});
+    const stop=()=>{running=false};
+    addEventListener("pointerdown",stop);addEventListener("keydown",stop);addEventListener("touchstart",stop,{passive:true});
+    document.addEventListener("click",e=>{if(e.target.closest("a[href^='#'],#toTop,#toNext,.story-steps button")) stop()},true);
   }
 }
 
