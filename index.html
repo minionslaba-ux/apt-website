@@ -1312,15 +1312,24 @@ const c0=getConsent(); if(c0==="granted") loadMap(); else if(c0!=="denied") ck.c
   if(stage&&box){
     let dragX=0,dragY=0,auto=0,fold=1;
     const render=()=>{box.style.setProperty("--ry",(-35+auto+dragX)+"deg");box.style.setProperty("--rx",clamp(-24+dragY,-65,-12)+"deg")};
+    // the fold follows the scroll over a long stretch and eases towards it, so it opens and closes slowly
+    let goal=0,cur=null,raf=0;
+    const draw=p=>{
+      fold=clamp(p/.7,0,1);
+      box.style.setProperty("--f",((1-Math.cos(fold*Math.PI))/2).toFixed(4));
+      box.style.setProperty("--l",((1-Math.cos(clamp((p-.65)/.35,0,1)*Math.PI))/2).toFixed(4));
+      auto=p*50;render();
+    };
+    const step=()=>{raf=0;cur+=(goal-cur)*.022;
+      if(Math.abs(goal-cur)<.0015) cur=goal; else raf=requestAnimationFrame(step);
+      draw(cur)};
     const onScroll=()=>{
       if(reduce) return;
       const r=stage.getBoundingClientRect(),vh=innerHeight;
-      const a=vh*.8, z=vh*.45-r.height/2;
-      const p=clamp((a-r.top)/(a-z),0,1);
-      fold=clamp(p/.7,0,1);
-      box.style.setProperty("--f",(1-Math.pow(1-fold,2)).toFixed(3));
-      box.style.setProperty("--l",clamp((p-.62)/.38,0,1).toFixed(3));
-      auto=p*50;render();
+      const a=vh*1.05, z=vh*.3-r.height/2;
+      goal=clamp((a-r.top)/(a-z),0,1);
+      if(cur===null){cur=goal;draw(cur);return}
+      if(!raf) raf=requestAnimationFrame(step);
     };
     addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);onScroll();
     let sx=0,sy=0,bx=0,by=0,drag=false;
