@@ -607,6 +607,19 @@ html.motion .bed::before{animation:drift 22s ease-in-out infinite alternate}
 /* footer wordmark */
 .foot-mark{margin-top:56px;font-weight:800;font-size:clamp(3.6rem,15.5vw,13.5rem);line-height:.82;letter-spacing:-.045em;font-stretch:125%;white-space:nowrap;text-align:center;user-select:none;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 85%);-webkit-background-clip:text;background-clip:text;color:transparent;overflow:hidden}
 @media (prefers-reduced-motion:reduce){.foil,.bed::before{animation:none!important}}
+
+/* works: 3D coverflow + tilt with depth layers */
+.works-track{perspective:1500px;padding-top:36px;padding-bottom:36px;margin:-36px 0}
+.work{transform-style:preserve-3d;transform:translateZ(var(--cz,0px)) rotateY(calc(var(--cy,0deg) + var(--hx,0deg))) rotateX(var(--hy,0deg)) translateY(var(--lift,0px));transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .35s;will-change:transform}
+.work.tilting{transition:transform .12s linear,border-color .35s}
+.work-pic,.work-body{transform-style:preserve-3d}
+.work-pic svg{transform:translateZ(var(--pz,0px)) scale(var(--ps,1));transition:transform .5s cubic-bezier(.2,.8,.2,1.2);filter:drop-shadow(0 18px 18px rgba(0,0,0,.35))}
+.work-body>*{transform:translateZ(var(--tz,0px));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){
+  .work:hover{transform:translateZ(var(--cz,0px)) rotateY(calc(var(--cy,0deg) + var(--hx,0deg))) rotateX(var(--hy,0deg)) translateY(-8px);--pz:70px;--ps:1.04;--tz:26px}
+  .work:hover .work-pic svg{transform:translateZ(var(--pz)) scale(var(--ps))}
+}
+@media (prefers-reduced-motion:reduce){.work{transform:none!important}.work-pic svg,.work-body>*{transform:none!important}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 <script>try{if(localStorage.getItem("apt-lang")==="ka"){document.documentElement.lang="ka";document.documentElement.classList.add("lang-wait")}}catch(e){}</script>
@@ -1446,6 +1459,26 @@ const c0=getConsent(); if(c0==="granted") loadMap(); else if(c0!=="denied") ck.c
 if(matchMedia("(hover:hover) and (pointer:fine)").matches){
   document.querySelectorAll(".work, .contact form").forEach(el=>el.addEventListener("pointermove",e=>{
     const r=el.getBoundingClientRect();el.style.setProperty("--mx",(e.clientX-r.left)+"px");el.style.setProperty("--my",(e.clientY-r.top)+"px")}));
+}
+
+// Works: cards turn towards the centre as the strip scrolls, and tilt under the pointer
+{
+  const track=document.getElementById("worksTrack");
+  if(track&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+    const cards=[...track.querySelectorAll(".work")];let raf=0;
+    const flow=()=>{raf=0;const tr=track.getBoundingClientRect(),cx=tr.left+tr.width/2;
+      cards.forEach(c=>{const r=c.getBoundingClientRect();const d=Math.max(-1.6,Math.min(1.6,(r.left+r.width/2-cx)/(tr.width/2)));
+        c.style.setProperty("--cy",(-d*16).toFixed(2)+"deg");c.style.setProperty("--cz",(-Math.abs(d)*70).toFixed(1)+"px")})};
+    const q=()=>{if(!raf) raf=requestAnimationFrame(flow)};
+    track.addEventListener("scroll",q,{passive:true});addEventListener("resize",q);flow();
+    if(matchMedia("(hover:hover) and (pointer:fine)").matches){
+      cards.forEach(c=>{
+        c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+          c.classList.add("tilting");c.style.setProperty("--hx",(x*14).toFixed(2)+"deg");c.style.setProperty("--hy",(-y*12).toFixed(2)+"deg")});
+        c.addEventListener("pointerleave",()=>{c.classList.remove("tilting");c.style.setProperty("--hx","0deg");c.style.setProperty("--hy","0deg")});
+      });
+    }
+  }
 }
 
 // Scroll arrows: up = back to top, down = next section.
