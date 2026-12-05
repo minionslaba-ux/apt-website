@@ -164,6 +164,12 @@ footer{background:#0b0b0b;color:#9a9a94;font-size:.95rem;padding:64px 0 40px}
 .cookie .btns{display:flex;gap:10px;flex-shrink:0}
 .cookie .btn{min-height:46px;padding:0 1.2rem;font-size:.92rem}
 .call-fab{display:none}
+.scroller{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));z-index:80;display:flex;flex-direction:column;gap:8px}
+.scroller button{width:48px;height:48px;display:flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;border:2px solid #fff;cursor:pointer;transition:opacity .2s,transform .2s,background .2s;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.scroller button:hover{background:var(--red)}
+.scroller button svg{width:20px;height:20px}
+.scroller button.off{opacity:0;pointer-events:none;transform:translateY(6px)}
+body.ck-open .scroller{display:none}
 section[id]{scroll-margin-top:76px}
 h1,h2,h3,p,dd,li,.info-list span{overflow-wrap:break-word}
 
@@ -200,6 +206,8 @@ h1,h2,h3,p,dd,li,.info-list span{overflow-wrap:break-word}
   .call-fab{display:flex;align-items:center;gap:8px;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:90;background:var(--green);color:#fff;text-decoration:none;font-weight:700;padding:0 20px 0 16px;height:54px;border-radius:27px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
   .call-fab svg{width:20px;height:20px}
   body.ck-open .call-fab{display:none}
+  .scroller{right:16px;bottom:calc(84px + env(safe-area-inset-bottom));gap:6px}
+  .scroller button{width:44px;height:44px}
   footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 }
 @media (max-width:640px){
@@ -435,6 +443,11 @@ h1,h2,h3,p,dd,li,.info-list span{overflow-wrap:break-word}
   </div>
 </footer>
 
+<div class="scroller">
+  <button type="button" id="toTop" class="off" data-i18n-aria="sc.up" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+  <button type="button" id="toNext" data-i18n-aria="sc.down" aria-label="Next section"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></button>
+</div>
+
 <a class="call-fab" href="tel:+995591990535" aria-label="Call +995 591 99 05 35"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span data-i18n="fab.call">Call</span></a>
 
 <div class="cookie" id="cookie" role="dialog" aria-live="polite" aria-label="Cookies">
@@ -519,6 +532,8 @@ const T = {
     "ck.no":"Decline",
     "ck.settings":"Cookie settings",
     "fab.call":"Call",
+    "sc.up":"Back to top",
+    "sc.down":"Next section",
     "pp.link":"Privacy Policy",
     "nav.faq":"FAQ",
     "faq.title":"Questions we often hear",
@@ -608,6 +623,8 @@ const T = {
     "ck.no":"უარი",
     "ck.settings":"cookie-ს პარამეტრები",
     "fab.call":"დარეკვა",
+    "sc.up":"ზემოთ დაბრუნება",
+    "sc.down":"შემდეგი განყოფილება",
     "pp.link":"კონფიდენციალურობა",
     "nav.faq":"კითხვები",
     "faq.title":"ხშირად დასმული კითხვები",
@@ -633,6 +650,7 @@ function setLang(l){
   document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=d[e.dataset.i18n]);
   document.querySelectorAll("[data-i18n-html]").forEach(e=>e.innerHTML=d[e.dataset.i18nHtml]);
   document.querySelectorAll("[data-i18n-ph]").forEach(e=>e.placeholder=d[e.dataset.i18nPh]);
+  document.querySelectorAll("[data-i18n-aria]").forEach(e=>{e.setAttribute("aria-label",d[e.dataset.i18nAria]);e.title=d[e.dataset.i18nAria]});
   document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("active",b.dataset.lang===l));
   try{localStorage.setItem("apt-lang",l)}catch(e){}
 }
@@ -665,6 +683,26 @@ document.getElementById("mapShow").onclick=()=>{setConsent("granted");ck.classLi
 document.getElementById("cookieSettings").onclick=()=>ck.classList.add("show");
 new MutationObserver(()=>document.body.classList.toggle("ck-open",ck.classList.contains("show"))).observe(ck,{attributes:true,attributeFilter:["class"]});
 const c0=getConsent(); if(c0==="granted") loadMap(); else if(c0!=="denied") ck.classList.add("show");
+
+// Scroll arrows: up = back to top, down = next section.
+{
+  const up=document.getElementById("toTop"), down=document.getElementById("toNext");
+  const headH=()=>document.querySelector("header").offsetHeight;
+  const stops=()=>[...document.querySelectorAll("main > section, footer")];
+  down.onclick=()=>{
+    const y=headH()+8;
+    const next=stops().find(s=>s.getBoundingClientRect().top>y);
+    if(next) scrollTo({top:scrollY+next.getBoundingClientRect().top-headH()+1,behavior:"smooth"});
+  };
+  up.onclick=()=>scrollTo({top:0,behavior:"smooth"});
+  let tick=false;
+  const upd=()=>{tick=false;
+    up.classList.toggle("off",scrollY<300);
+    down.classList.toggle("off",innerHeight+scrollY>=document.documentElement.scrollHeight-40);
+  };
+  addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
+  addEventListener("resize",upd); upd();
+}
 
 // Form is sent through FormSubmit (formsubmit.co) to the company inbox.
 const FORM_ENDPOINT="https://formsubmit.co/ajax/info@apt-print.com";
