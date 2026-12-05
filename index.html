@@ -129,6 +129,21 @@
   .form-status.ok{color:#7ee2a0}
   .form-status.err{color:#ff8a8a}
 
+  .map-wrap{margin-top:56px}
+  .map{position:relative;height:380px;background:#1d1d1d;border:1px solid #2c2c2c}
+  .map iframe{width:100%;height:100%;border:0;display:block;filter:grayscale(.15)}
+  .map-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;color:#b9b9b4;font-size:.95rem}
+  .map-ph .btn{background:#fff;color:var(--ink);border-color:#fff}
+  .map-ph .btn:hover{background:var(--y);border-color:var(--y)}
+  .map-link{display:inline-block;margin-top:12px;color:#b9b9b4;font-size:.9rem}
+  .map-link:hover{color:var(--y)}
+  .cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:100;max-width:760px;margin:0 auto;background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 10px 40px rgba(0,0,0,.25);padding:20px 22px;display:none;gap:18px;align-items:center}
+  .cookie.show{display:flex}
+  .cookie p{font-size:.9rem;line-height:1.5;flex:1}
+  .cookie .btns{display:flex;gap:10px;flex-shrink:0}
+  .cookie .btn{padding:.7rem 1.2rem;font-size:.88rem}
+  .foot button{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
+  @media (max-width:640px){.cookie{flex-direction:column;align-items:stretch}.cookie .btns .btn{flex:1;justify-content:center}.map{height:300px}}
   footer{background:#0c0c0c;color:#8d8d88;font-size:.85rem;padding:36px 0}
   .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 
@@ -305,15 +320,32 @@
         <p class="form-status" id="fstatus" role="status" aria-live="polite"></p>
       </form>
     </div>
+    <div class="wrap map-wrap">
+      <div class="map" id="map">
+        <div class="map-ph" id="mapPh">
+          <p data-i18n="map.note">The map is provided by Google and uses cookies.</p>
+          <button class="btn" type="button" id="mapShow" data-i18n="map.show">Show map</button>
+        </div>
+      </div>
+      <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=1+Nino+and+Ilia+Nakashidze+St,+Krtsanisi,+Tbilisi,+Georgia" target="_blank" rel="noopener" data-i18n="map.open">Open in Google Maps ↗</a>
+    </div>
   </section>
 </main>
 
 <footer>
   <div class="wrap foot">
     <div>© <span id="yr"></span> <span data-i18n="company">Advanced Printing Technology LLC</span> · <span data-i18n="f.id">ID</span> 405906541</div>
-    <div data-i18n="c.address">1 Nino and Ilia Nakashidze St. (former Avlevi St.), Building 3, Krtsanisi district, Tbilisi, Georgia</div>
+    <div><span data-i18n="c.address">1 Nino and Ilia Nakashidze St. (former Avlevi St.), Building 3, Krtsanisi district, Tbilisi, Georgia</span> · <button type="button" id="cookieSettings" data-i18n="ck.settings">Cookie settings</button></div>
   </div>
 </footer>
+
+<div class="cookie" id="cookie" role="dialog" aria-live="polite" aria-label="Cookies">
+  <p data-i18n="ck.text">We use cookies only for the embedded Google Map. You can accept them or continue without — the map will then not load until you allow it.</p>
+  <div class="btns">
+    <button class="btn btn-ghost" type="button" id="ckNo" data-i18n="ck.no">Decline</button>
+    <button class="btn btn-primary" type="button" id="ckYes" data-i18n="ck.yes">Accept</button>
+  </div>
+</div>
 
 <script>
 const T = {
@@ -350,7 +382,9 @@ const T = {
     "c.hoursv":"Mon–Fri, 10:00–19:00",
     "f.name":"Name","f.contact":"Phone or email","f.type":"What do you need?","f.msg":"Details",
     "f.msgph":"Quantity, format, paper, deadline…","f.send":"Send request","f.id":"ID",
-    "f.sending":"Sending…","f.ok":"Thank you! Your request has been sent. We will contact you shortly.","f.err":"Sorry, the request could not be sent. Please call us or write to info@apt-print.com."
+    "f.sending":"Sending…","f.ok":"Thank you! Your request has been sent. We will contact you shortly.","f.err":"Sorry, the request could not be sent. Please call us or write to info@apt-print.com.",
+    "map.note":"The map is provided by Google and uses cookies.","map.show":"Show map","map.open":"Open in Google Maps ↗",
+    "ck.text":"We use cookies only for the embedded Google Map. You can accept them or continue without — the map will then not load until you allow it.","ck.yes":"Accept","ck.no":"Decline","ck.settings":"Cookie settings"
   },
   ka:{
     company:"შპს ედვენსდ პრინტინგ ტექნოლოჯი",
@@ -385,7 +419,9 @@ const T = {
     "c.hoursv":"ორშ–პარ, 10:00–19:00",
     "f.name":"სახელი","f.contact":"ტელეფონი ან ელ-ფოსტა","f.type":"რა გჭირდებათ?","f.msg":"დეტალები",
     "f.msgph":"რაოდენობა, ფორმატი, ქაღალდი, ვადა…","f.send":"მოთხოვნის გაგზავნა","f.id":"ს/კ",
-    "f.sending":"იგზავნება…","f.ok":"გმადლობთ! თქვენი მოთხოვნა გაიგზავნა. მალე დაგიკავშირდებით.","f.err":"სამწუხაროდ, მოთხოვნა ვერ გაიგზავნა. დაგვირეკეთ ან მოგვწერეთ info@apt-print.com-ზე."
+    "f.sending":"იგზავნება…","f.ok":"გმადლობთ! თქვენი მოთხოვნა გაიგზავნა. მალე დაგიკავშირდებით.","f.err":"სამწუხაროდ, მოთხოვნა ვერ გაიგზავნა. დაგვირეკეთ ან მოგვწერეთ info@apt-print.com-ზე.",
+    "map.note":"რუკას უზრუნველყოფს Google და ის იყენებს cookie-ფაილებს.","map.show":"რუკის ჩვენება","map.open":"გახსნა Google Maps-ში ↗",
+    "ck.text":"cookie-ფაილებს ვიყენებთ მხოლოდ ჩაშენებული Google რუკისთვის. შეგიძლიათ დაეთანხმოთ ან გააგრძელოთ მათ გარეშე — ამ შემთხვევაში რუკა არ ჩაიტვირთება, სანამ არ დაუშვებთ.","ck.yes":"თანხმობა","ck.no":"უარი","ck.settings":"cookie-ს პარამეტრები"
   }
 };
 const TITLES={ka:"Advanced Printing Technology — სტამბა თბილისში",en:"Advanced Printing Technology — Printing house in Tbilisi"};
@@ -403,6 +439,23 @@ document.querySelectorAll("#menu a").forEach(a=>a.onclick=()=>document.getElemen
 let saved; try{saved=localStorage.getItem("apt-lang")}catch(e){}
 setLang(saved==="ka"?"ka":"en");
 document.getElementById("yr").textContent=new Date().getFullYear();
+
+// Cookie consent: the Google Map (which sets cookies) loads only after consent.
+const MAP_SRC="https://www.google.com/maps?q=1+Nino+and+Ilia+Nakashidze+St,+Krtsanisi,+Tbilisi,+Georgia&z=16&output=embed";
+const ck=document.getElementById("cookie");
+const getConsent=()=>{try{return localStorage.getItem("apt-cookies")}catch(e){return null}};
+const setConsent=v=>{try{localStorage.setItem("apt-cookies",v)}catch(e){}};
+function loadMap(){
+  const m=document.getElementById("map"); if(m.querySelector("iframe")) return;
+  const f=document.createElement("iframe"); f.src=MAP_SRC; f.loading="lazy"; f.title="Google Maps — Advanced Printing Technology";
+  f.referrerPolicy="no-referrer-when-downgrade"; f.allowFullscreen=true;
+  document.getElementById("mapPh").remove(); m.appendChild(f);
+}
+document.getElementById("ckYes").onclick=()=>{setConsent("granted");ck.classList.remove("show");loadMap()};
+document.getElementById("ckNo").onclick=()=>{setConsent("denied");ck.classList.remove("show")};
+document.getElementById("mapShow").onclick=()=>{setConsent("granted");ck.classList.remove("show");loadMap()};
+document.getElementById("cookieSettings").onclick=()=>ck.classList.add("show");
+const c0=getConsent(); if(c0==="granted") loadMap(); else if(c0!=="denied") ck.classList.add("show");
 
 // Form is sent through FormSubmit (formsubmit.co) to the company inbox.
 const FORM_ENDPOINT="https://formsubmit.co/ajax/info@apt-print.com";
