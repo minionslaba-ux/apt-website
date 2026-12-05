@@ -758,6 +758,79 @@ html.motion .rv.rv-done{clip-path:none}
   .hero .link-arrow{justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){.mnu,.mnu.open{transition:none}.mnu-nav a{transform:none;transition:none}.mnu-side{opacity:1;transform:none;transition:none}}
+
+/* ===== air & scale ===== */
+.wrap{max-width:1280px;padding:0 max(28px,env(safe-area-inset-left),4vw)}
+section{padding:clamp(110px,12vw,190px) 0}
+.sec-head{gap:28px 96px;margin-bottom:clamp(64px,7vw,112px)}
+.lead{font-size:clamp(1.08rem,1.25vw,1.25rem);line-height:1.7;color:#6a6a65;max-width:600px}
+.dark .lead,.dark p{color:#a7a7a1}
+html[lang="en"] h2{font-size:clamp(2.9rem,6vw,5.6rem);line-height:.98}
+html[lang="ka"] h2{font-size:clamp(2.05rem,4vw,3.5rem)}
+.svc-grid,.faq-list{gap:28px}
+.svc h3,.svc p{padding:0 30px}
+.svc{padding-bottom:34px}
+.svc-pic{padding:34px 30px;margin-bottom:28px}
+
+/* hero: full height, centred, huge type, big sheet below */
+.hero-grid{grid-template-columns:1fr!important;min-height:0}
+.hero-text{padding:clamp(120px,17vh,200px) 0 clamp(56px,7vh,90px);align-items:center;text-align:center}
+.hero-eye{margin-bottom:2rem}
+html[lang="en"] .hero h1{font-size:clamp(4.2rem,10vw,10.5rem);line-height:.9;letter-spacing:-.03em;margin-bottom:2.2rem}
+html[lang="ka"] .hero h1{font-size:clamp(2.6rem,5.6vw,5.4rem);line-height:1.12;margin-bottom:2rem}
+.hero .lead{max-width:44ch;margin:0 auto 2.8rem;color:#a7a7a1}
+.hero-actions{justify-content:center;align-items:center}
+.hero-facts{justify-content:center;border-top:0;margin-top:2.6rem;padding-top:0}
+.bed{margin:0 calc(50% - 50vw)!important;padding:clamp(40px,6vw,90px) 24px clamp(80px,10vw,150px)!important}
+.tilt{max-width:1120px;transform-origin:50% 30%}
+
+/* quieter, finer ticker */
+.ticker{background-color:#0b0b0b;border-top:1px solid #1c1c1c;border-bottom:1px solid #1c1c1c}
+.ticker-track{animation-duration:110s}
+.ticker-track span{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(1.35rem,2.3vw,2rem);letter-spacing:0;color:#cfcfc9;gap:40px;padding:26px 40px 26px 0}
+html[lang="en"] .ticker-track span{font-stretch:100%}
+html[lang="ka"] .ticker-track span{font-style:normal;font-size:clamp(1.1rem,1.8vw,1.5rem)}
+.ticker-track i{width:6px;height:6px}
+
+/* colour fields: more room */
+.value{padding:clamp(56px,6vw,88px) clamp(28px,5vw,72px) clamp(60px,6.5vw,96px)}
+.value b{font-family:var(--serif);font-weight:500;font-size:clamp(1.6rem,2.4vw,2.2rem);line-height:1.1;margin-bottom:.8rem}
+html[lang="ka"] .value b{font-weight:600;font-size:clamp(1.25rem,1.8vw,1.6rem)}
+
+/* statement */
+.statement{padding:0;background:#0b0b0b;color:#fff}
+.sm-pin{min-height:100svh;display:flex;align-items:center;padding:120px 0}
+.statement.js{height:260vh}
+.statement.js .sm-pin{position:sticky;top:0;height:100svh;padding:0}
+.sm-text{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,5vw,4.9rem);line-height:1.12;letter-spacing:-.012em;max-width:22ch;margin:0 auto;text-align:center;color:#fff}
+html[lang="ka"] .sm-text{font-weight:600;font-size:clamp(1.6rem,3.4vw,3.2rem);line-height:1.3;max-width:28ch}
+.statement.js .w{color:#34342f;transition:color .9s var(--ease)}
+.statement.js .w.on{color:#fff}
+
+.stats{padding:clamp(100px,10vw,160px) 0}
+.stats-grid{gap:48px}
+.boxsec-grid,.finish-grid,.about-grid,.contact-grid{gap:clamp(56px,8vw,120px)}
+.works-head{margin-bottom:clamp(48px,5vw,80px)}
+.story-grid{gap:clamp(56px,7vw,110px)}
+
+@media (max-width:900px){
+  .hero-text{padding:76px 0 40px}
+  .bed{padding:24px 16px 64px!important}
+  .statement.js{height:220vh}
+}
+@media (max-width:560px){
+  section{padding:84px 0}
+  html[lang="en"] h2{font-size:2.6rem}
+  html[lang="ka"] h2{font-size:1.85rem}
+  html[lang="en"] .hero h1{font-size:3.5rem}
+  html[lang="ka"] .hero h1{font-size:2.35rem}
+  .hero-text{padding:60px 0 32px}
+  .hero-eye{margin-bottom:1.4rem}
+  .sm-text{font-size:2.05rem}
+  html[lang="ka"] .sm-text{font-size:1.55rem}
+  .svc h3{padding:16px 16px 0}.svc p{padding:4px 16px 16px}.svc{padding:0}.svc-pic{padding:12px;margin:0}
+  .value{padding:44px 24px 48px}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 <script>try{if(localStorage.getItem("apt-lang")==="ka"){document.documentElement.lang="ka";document.documentElement.classList.add("lang-wait")}}catch(e){}</script>
@@ -803,7 +876,8 @@ html.motion .rv.rv-done{clip-path:none}
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-text">
-        <h1 data-i18n-html="hero.title">Print that hits the <span class="foil">mark.</span></h1>
+        <p class="eyebrow hero-eye" data-i18n="hero.eye">Printing house · Tbilisi</p>
+        <h1 data-i18n-html="hero.title">Print that hits the <span class="foil">mark</span></h1>
         <p class="lead" data-i18n="hero.lead">A printing house in Tbilisi for business print, packaging and large format. We check every file, match the colour you approved and deliver on the agreed date.</p>
         <div class="hero-actions">
           <a href="#contact" class="btn btn-primary" data-i18n="hero.cta1">Get a quote</a>
@@ -830,6 +904,10 @@ html.motion .rv.rv-done{clip-path:none}
     <div class="value"><b data-i18n="v3.t">From idea to finished product</b><p data-i18n="v3.d">Design, prepress, printing and finishing in one place, with one person looking after your order.</p></div>
   </section>
 
+
+  <section class="statement" id="statement" aria-label="Our promise">
+    <div class="sm-pin"><div class="wrap"><p class="sm-text" id="smText" data-i18n="sm.text">Print is the first thing your customers hold in their hands. We make sure it feels right: checked, colour-matched and delivered on time.</p></div></div>
+  </section>
 
   <section class="stats dark" aria-label="In numbers">
     <div class="wrap stats-grid">
@@ -1088,7 +1166,7 @@ const T = {
     "nav.services":"Services",
     "nav.process":"How we work",
     "nav.contact":"Contact",
-    "hero.title":"Print that hits the <span class=\"foil\">mark.</span>",
+    "hero.title":"Print that hits the <span class=\"foil\">mark</span>",
     "hero.lead":"A printing house in Tbilisi for business print, packaging and large format. We check every file, match the colour you approved and deliver on the agreed date.",
     "hero.cta1":"Get a quote",
     "hero.cta2":"See services",
@@ -1223,6 +1301,8 @@ const T = {
     "lk.quote":"Request a quote",
     "lk.discuss":"Discuss your project",
     "lk.pack":"Order packaging",
+    "hero.eye":"Printing house · Tbilisi",
+    "sm.text":"Print is the first thing your customers hold in their hands. We make sure it feels right: checked, colour-matched and delivered on time.",
     "tk.items":"Business cards|Flyers|Brochures|Catalogues|Menus|Labels|Stickers|Boxes|Banners|Roll-ups|Posters|Invitations|Letterheads|Certificates",
     "sc.down":"Next section",
     "pp.link":"Privacy Policy",
@@ -1248,7 +1328,7 @@ const T = {
     "nav.services":"სერვისები",
     "nav.process":"როგორ ვმუშაობთ",
     "nav.contact":"კონტაქტი",
-    "hero.title":"ბეჭდვა, რომელიც ზუსტად <span class=\"foil\">მიზანშია.</span>",
+    "hero.title":"ბეჭდვა, რომელიც ზუსტად <span class=\"foil\">მიზანშია</span>",
     "hero.lead":"სტამბა თბილისში ბიზნესისთვის: საბეჭდი პროდუქცია, შეფუთვა და ფართოფორმატიანი ბეჭდვა. ვამოწმებთ ყველა ფაილს, ვიცავთ დამტკიცებულ ფერს და ვაბარებთ შეთანხმებულ დღეს.",
     "hero.cta1":"ფასის გაგება",
     "hero.cta2":"სერვისები",
@@ -1383,6 +1463,8 @@ const T = {
     "lk.quote":"ფასის მოთხოვნა",
     "lk.discuss":"განვიხილოთ თქვენი პროექტი",
     "lk.pack":"შეფუთვის შეკვეთა",
+    "hero.eye":"სტამბა · თბილისი",
+    "sm.text":"ბეჭდური პროდუქცია პირველია, რასაც თქვენი მომხმარებელი ხელში იღებს. ჩვენ ვზრუნავთ, რომ ის სწორად იგრძნობოდეს: შემოწმებული, ზუსტი ფერით და დროულად მიწოდებული.",
     "tk.items":"სავიზიტოები|ფლაერები|ბროშურები|კატალოგები|მენიუები|ეტიკეტები|სტიკერები|ყუთები|ბანერები|როლაპები|პოსტერები|მოსაწვევები|ბლანკები|სერტიფიკატები",
     "sc.down":"შემდეგი განყოფილება",
     "pp.link":"კონფიდენციალურობა",
@@ -1414,6 +1496,7 @@ function setLang(l){
   document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("active",b.dataset.lang===l));
   if(window.buildTicker) buildTicker(l);
   if(window.onLang) onLang(l);
+  if(window.splitWords) splitWords();
   {const o=document.getElementById("mnu"),b=document.getElementById("burger");if(o&&b){const op=o.classList.contains("open");b.querySelector(".bg-t").textContent=d[op?"mn.closet":"mn.menu"];b.setAttribute("aria-label",d[op?"mn.close":"mn.open"]);b.title=d[op?"mn.close":"mn.open"]}}
   document.documentElement.classList.remove("lang-wait");
   try{localStorage.setItem("apt-lang",l)}catch(e){}
@@ -1699,6 +1782,23 @@ if(matchMedia("(hover:hover) and (pointer:fine)").matches){
       (map.get(en.target)||[]).forEach(e=>{e.classList.add("rv-in");const done=()=>{e.classList.add("rv-done");e.removeEventListener("transitionend",done)};e.addEventListener("transitionend",done);setTimeout(done,3200)})}),{threshold:.12,rootMargin:"0px 0px -6% 0px"});
     map.forEach((v,host)=>io.observe(host));
   }
+}
+
+// Statement: words light up as the section scrolls past; hero sheet grows as you scroll into it
+{
+  const motion=document.documentElement.classList.contains("motion");
+  const sec=document.getElementById("statement"), txt=document.getElementById("smText");
+  let words=[];
+  window.splitWords=()=>{if(!txt||!motion) return;const t=txt.textContent.trim();
+    txt.innerHTML=t.split(/\s+/).map(w=>`<span class="w">${w.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}</span>`).join(" ");
+    words=[...txt.querySelectorAll(".w")];upd()};
+  const upd=()=>{if(!sec||!words.length) return;const r=sec.getBoundingClientRect(),pin=sec.querySelector(".sm-pin").offsetHeight;
+    const p=Math.min(1,Math.max(0,(-r.top+pin*.35)/(r.height-pin*.65)));const n=Math.round(p*words.length*1.05);
+    words.forEach((w,i)=>w.classList.toggle("on",i<n))};
+  const tilt=document.querySelector(".hero .tilt"), bed=document.querySelector(".hero .bed");
+  const grow=()=>{if(!tilt) return;const r=bed.getBoundingClientRect(),vh=innerHeight;
+    const k=Math.min(1,Math.max(0,(vh-r.top)/(vh*.9)));tilt.style.scale=(0.9+0.12*k).toFixed(4)};
+  if(motion&&sec){sec.classList.add("js");splitWords();addEventListener("scroll",()=>{upd();grow()},{passive:true});addEventListener("resize",()=>{upd();grow()});grow()}
 }
 
 // Scroll arrows: up = back to top, down = next section.
