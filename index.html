@@ -123,6 +123,11 @@
   .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
   form .btn{background:#fff;color:var(--ink);border-color:#fff;justify-content:center}
   form .btn:hover{background:var(--y);border-color:var(--y)}
+  form .btn:disabled{opacity:.6;cursor:wait}
+  form{position:relative}
+  .form-status{font-size:.95rem;min-height:1.4em}
+  .form-status.ok{color:#7ee2a0}
+  .form-status.err{color:#ff8a8a}
 
   footer{background:#0c0c0c;color:#8d8d88;font-size:.85rem;padding:36px 0}
   .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
@@ -295,7 +300,9 @@
           </select>
         </label>
         <label><span data-i18n="f.msg">Details</span><textarea name="msg" data-i18n-ph="f.msgph" placeholder="Quantity, format, paper, deadline…"></textarea></label>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
         <button class="btn" type="submit" data-i18n="f.send">Send request</button>
+        <p class="form-status" id="fstatus" role="status" aria-live="polite"></p>
       </form>
     </div>
   </section>
@@ -342,7 +349,8 @@ const T = {
     "c.address":"1 Nino and Ilia Nakashidze St., Krtsanisi district, Tbilisi, Georgia",
     "c.hoursv":"Mon–Fri, 10:00–19:00",
     "f.name":"Name","f.contact":"Phone or email","f.type":"What do you need?","f.msg":"Details",
-    "f.msgph":"Quantity, format, paper, deadline…","f.send":"Send request","f.id":"ID"
+    "f.msgph":"Quantity, format, paper, deadline…","f.send":"Send request","f.id":"ID",
+    "f.sending":"Sending…","f.ok":"Thank you! Your request has been sent. We will contact you shortly.","f.err":"Sorry, the request could not be sent. Please call us or write to info@apt-print.com."
   },
   ka:{
     company:"შპს ედვენსდ პრინტინგ ტექნოლოჯი",
@@ -376,7 +384,8 @@ const T = {
     "c.address":"ნინო და ილია ნაკაშიძეების ქ. N1, კრწანისის რაიონი, თბილისი",
     "c.hoursv":"ორშ–პარ, 10:00–19:00",
     "f.name":"სახელი","f.contact":"ტელეფონი ან ელ-ფოსტა","f.type":"რა გჭირდებათ?","f.msg":"დეტალები",
-    "f.msgph":"რაოდენობა, ფორმატი, ქაღალდი, ვადა…","f.send":"მოთხოვნის გაგზავნა","f.id":"ს/კ"
+    "f.msgph":"რაოდენობა, ფორმატი, ქაღალდი, ვადა…","f.send":"მოთხოვნის გაგზავნა","f.id":"ს/კ",
+    "f.sending":"იგზავნება…","f.ok":"გმადლობთ! თქვენი მოთხოვნა გაიგზავნა. მალე დაგიკავშირდებით.","f.err":"სამწუხაროდ, მოთხოვნა ვერ გაიგზავნა. დაგვირეკეთ ან მოგვწერეთ info@apt-print.com-ზე."
   }
 };
 const TITLES={ka:"Advanced Printing Technology — სტამბა თბილისში",en:"Advanced Printing Technology — Printing house in Tbilisi"};
@@ -395,11 +404,24 @@ let saved; try{saved=localStorage.getItem("apt-lang")}catch(e){}
 setLang(saved==="ka"?"ka":"en");
 document.getElementById("yr").textContent=new Date().getFullYear();
 
-// Form opens the mail client. For production connect Formspree or a backend.
-document.getElementById("quote").onsubmit=e=>{
-  e.preventDefault(); const f=new FormData(e.target);
-  const body=`${f.get("name")}\n${f.get("contact")}\n${f.get("type")}\n\n${f.get("msg")}`;
-  location.href=`${document.getElementById("mail").href}?subject=${encodeURIComponent("Quote request — "+f.get("type"))}&body=${encodeURIComponent(body)}`;
+// Form is sent through FormSubmit (formsubmit.co) to the company inbox.
+const FORM_ENDPOINT="https://formsubmit.co/ajax/info@apt-print.com";
+const tr=k=>T[document.documentElement.lang==="ka"?"ka":"en"][k];
+document.getElementById("quote").onsubmit=async e=>{
+  e.preventDefault();
+  const form=e.target, btn=form.querySelector("button[type=submit]"), st=document.getElementById("fstatus");
+  const f=new FormData(form);
+  if(f.get("_honey")) return;
+  btn.disabled=true; btn.textContent=tr("f.sending"); st.className="form-status"; st.textContent="";
+  try{
+    const r=await fetch(FORM_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify({_subject:"Quote request — "+f.get("type"),_template:"table",_captcha:"false",
+        Name:f.get("name"),Contact:f.get("contact"),Service:f.get("type"),Details:f.get("msg"),Language:document.documentElement.lang})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||j.success===false||j.success==="false") throw new Error(j.message||r.status);
+    form.reset(); st.className="form-status ok"; st.textContent=tr("f.ok");
+  }catch(err){ st.className="form-status err"; st.textContent=tr("f.err"); }
+  finally{ btn.disabled=false; btn.textContent=tr("f.send"); }
 };
 </script>
 </body>
