@@ -7,242 +7,237 @@
 <title>Advanced Printing Technology — Printing house in Tbilisi</title>
 <meta name="description" content="Advanced Printing Technology LLC — offset, digital and large-format printing, packaging, labels, design and prepress in Tbilisi, Georgia.">
 <link rel="icon" href="assets/favicon.png">
+<link rel="canonical" href="https://apt-print.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --red:#D6262D; --blue:#1F2FCF; --green:#1E7A33; --ink:#141414;
-    --c:#00A3E0; --m:#E6007E; --y:#FFE100;
-    --paper:#FAFAF7; --line:#E4E4DF; --muted:#5E5E5A;
-    --font: "Montserrat","Noto Sans Georgian",system-ui,sans-serif;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:var(--font);color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
-  html[lang="ka"] body{--font:"Noto Sans Georgian","Montserrat",system-ui,sans-serif}
-  a{color:inherit}
-  img{max-width:100%;display:block}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-  .eyebrow{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--muted)}
-  h1,h2,h3{line-height:1.15;font-weight:800;letter-spacing:-.01em}
-  h2{font-size:clamp(1.8rem,3.4vw,2.6rem);margin:.4rem 0 1rem}
-  .lead{font-size:1.1rem;color:var(--muted);max-width:640px}
-  section{padding:96px 0}
-  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:.95rem 1.6rem;font-weight:700;font-size:.95rem;text-decoration:none;border:2px solid var(--ink);transition:.2s;cursor:pointer;font-family:inherit}
-  .btn-primary{background:var(--ink);color:#fff}
-  .btn-primary:hover{background:var(--red);border-color:var(--red)}
-  .btn-ghost{background:transparent}
-  .btn-ghost:hover{background:var(--ink);color:#fff}
+/* VOICE  a confident trade site for a printing house
+   IDEA   a press sheet: imposition, crop marks, registration targets, colour bar
+   PICTURE hero: a large imposed sheet with the company's products printed on it
+   COLOUR white paper, ink #141414, logo red / blue / green as full colour fields; CMYK only in the colour bar
+   TYPE   Archivo expanded 800 (echoes the wide logo lettering) + Archivo; Noto Sans Georgian for KA
+   LAYOUT laptop: title, lead and actions left, sheet right on a grey press bed to the edge; phone: title, sheet, actions */
+:root{--red:#D6262D;--blue:#1F2FCF;--green:#1E7A33;--ink:#141414;--c:#00A3E0;--m:#E6007E;--y:#FFE100;--paper:#fff;--bed:#EDEDE8;--line:#E2E2DC;--muted:#5b5b56;--font:"Archivo","Noto Sans Georgian",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);font-size:17px;color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+html[lang="ka"] body{--font:"Noto Sans Georgian","Archivo",system-ui,sans-serif}
+a{color:inherit}
+img,svg{max-width:100%;display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(24px,env(safe-area-inset-left))}
+h1,h2,h3{font-weight:800;line-height:1.08;letter-spacing:-.02em}
+html[lang="en"] h1,html[lang="en"] h2{font-stretch:118%}
+h2{font-size:clamp(1.9rem,3.6vw,2.9rem);margin-bottom:.9rem}
+h3{font-size:1.15rem;letter-spacing:-.01em}
+.lead{font-size:1.1rem;color:var(--muted);max-width:620px}
+section{padding:104px 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:56px}
+.sec-head h2{margin:0}
+.sec-head .lead{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:52px;padding:0 1.6rem;font:700 1rem var(--font);text-decoration:none;border:2px solid var(--ink);transition:background .2s,color .2s,border-color .2s;cursor:pointer}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-primary:hover{background:var(--red);border-color:var(--red)}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--c);outline-offset:2px}
 
-  /* CMYK control strip */
-  .strip{display:flex;height:8px}
-  .strip span{flex:1}
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+.nav .logo img{height:46px;width:auto}
+.nav ul{display:flex;list-style:none;gap:34px}
+.nav ul a{text-decoration:none;font-weight:600;font-size:.97rem;padding:8px 0;border-bottom:2px solid transparent;transition:border-color .2s}
+.nav ul a:hover{border-color:var(--red)}
+.nav-right{display:flex;align-items:center;gap:16px}
+.lang{display:flex;border:1px solid var(--line)}
+.lang button{background:none;border:0;min-width:42px;min-height:38px;font:600 .85rem var(--font);cursor:pointer;color:var(--muted)}
+.lang button.active{background:var(--ink);color:#fff}
+.burger{display:none;background:none;border:0;font-size:1.5rem;cursor:pointer;color:var(--ink)}
 
-  /* Header */
-  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
-  .nav .logo img{height:46px;width:auto}
-  .nav ul{display:flex;list-style:none;gap:30px}
-  .nav ul a{text-decoration:none;font-weight:600;font-size:.92rem;position:relative}
-  .nav ul a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--red);transition:.2s}
-  .nav ul a:hover::after{width:100%}
-  .nav-right{display:flex;align-items:center;gap:18px}
-  .lang{display:flex;border:1px solid var(--line)}
-  .lang button{background:none;border:0;padding:.4rem .6rem;font:600 .78rem var(--font);cursor:pointer;color:var(--muted)}
-  .lang button.active{background:var(--ink);color:#fff}
-  .burger{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer}
+/* hero */
+.hero{padding:0;background:var(--paper)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:stretch;min-height:min(640px,calc(100svh - 76px))}
+.hero-text{padding:72px 56px 72px 0;display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(2.5rem,4.6vw,4rem);margin-bottom:1.4rem}
+.hero .lead{margin-bottom:2.2rem}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:2.4rem;padding-top:1.4rem;border-top:1px solid var(--line);font-size:.95rem;color:var(--muted)}
+.hero-facts a{text-decoration:none;font-weight:700;color:var(--ink);white-space:nowrap}
+.bed{background:var(--bed);margin-right:min(-24px,calc((1200px - 100vw)/2 - 24px));display:flex;align-items:center;justify-content:center;padding:40px clamp(20px,3vw,48px)}
+.bed svg{width:100%;max-width:760px;height:auto}
 
-  /* Hero */
-  .hero{position:relative;padding:110px 0 120px;overflow:hidden;background:#fff}
-  .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:center}
-  .hero h1{font-size:clamp(2.4rem,5.4vw,4.4rem);margin:1rem 0 1.4rem}
-  .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--red),var(--blue) 55%,var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero .lead{margin-bottom:2.2rem}
-  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
-  .reg{position:relative;aspect-ratio:1;max-width:420px;justify-self:center;width:100%}
-  .reg svg{position:absolute;inset:0;width:100%;height:100%}
-  .reg img{position:absolute;inset:22%;width:56%;height:auto;margin:auto;top:50%;transform:translateY(-50%);mix-blend-mode:multiply}
-  .dots{position:absolute;right:-60px;bottom:-60px;width:320px;height:320px;opacity:.5;
-    background-image:radial-gradient(var(--c) 22%,transparent 23%),radial-gradient(var(--m) 22%,transparent 23%);
-    background-size:18px 18px;background-position:0 0,9px 9px;mask-image:radial-gradient(circle,#000 30%,transparent 70%);-webkit-mask-image:radial-gradient(circle,#000 30%,transparent 70%)}
+/* values: logo colours as full fields */
+.values{padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.value{color:#fff;padding:44px max(24px,4vw) 48px}
+.value:nth-child(1){background:var(--red)}
+.value:nth-child(2){background:var(--blue)}
+.value:nth-child(3){background:var(--green)}
+.value b{display:block;font-size:1.35rem;font-weight:800;letter-spacing:-.01em;margin-bottom:.4rem}
+.value p{font-size:1rem;opacity:.92;max-width:34ch}
 
-  /* Values */
-  .values{background:var(--ink);color:#fff;padding:0}
-  .values-grid{display:grid;grid-template-columns:repeat(3,1fr)}
-  .value{padding:40px 32px;border-right:1px solid #2c2c2c}
-  .value:last-child{border-right:0}
-  .value b{display:block;font-size:1.15rem;margin-bottom:.4rem}
-  .value p{color:#b9b9b4;font-size:.93rem}
-  .value i{display:inline-block;width:14px;height:14px;margin-bottom:14px}
+/* about */
+.about-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:72px;align-items:start}
+.about .lead+.lead{margin-top:1rem}
+.spec{border:1px solid var(--ink);background:#fff}
+.spec h3{font-size:.95rem;padding:14px 20px;background:var(--ink);color:#fff;letter-spacing:0}
+.spec dl{display:grid;grid-template-columns:auto minmax(0,1fr)}
+.spec dt,.spec dd{padding:14px 20px;border-top:1px solid var(--line);font-size:.97rem}
+.spec dt{color:var(--muted)}
+.spec dd{font-weight:600}
+.spec dt:first-of-type,.spec dd:first-of-type{border-top:0}
 
-  /* About */
-  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
-  .about p+p{margin-top:1rem}
-  .about-card{background:#fff;border:1px solid var(--line);padding:36px;position:relative}
-  .about-card::before{content:"";position:absolute;top:-1px;left:-1px;right:-1px;height:4px;background:linear-gradient(90deg,var(--red) 33%,var(--blue) 33% 66%,var(--green) 66%)}
-  .about-card dl{display:grid;grid-template-columns:auto 1fr;gap:12px 22px;font-size:.93rem}
-  .about-card dt{color:var(--muted)}
-  .about-card dd{font-weight:600}
+/* services */
+.services{background:var(--bed)}
+.svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.svc{background:#fff;padding:0 0 28px;display:flex;flex-direction:column}
+.svc-pic{background:#F6F6F2;border-bottom:1px solid var(--line);padding:22px 24px;margin-bottom:22px}
+.svc-pic svg{width:100%;height:auto;max-height:150px}
+.svc h3,.svc p{padding:0 26px}
+.svc h3{margin-bottom:.45rem}
+.svc p{color:var(--muted);font-size:.97rem}
 
-  /* Services */
-  .services{background:#fff}
-  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:48px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
-  .svc{padding:36px 32px 40px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:.25s;position:relative}
-  .svc:hover{background:var(--paper)}
-  .svc .num{font-size:.8rem;font-weight:700;color:var(--muted);letter-spacing:.1em}
-  .svc svg{width:44px;height:44px;margin:18px 0 18px}
-  .svc h3{font-size:1.2rem;margin-bottom:.6rem}
-  .svc p{color:var(--muted);font-size:.94rem}
-  .svc:nth-child(3n+1) svg{color:var(--red)} .svc:nth-child(3n+2) svg{color:var(--blue)} .svc:nth-child(3n) svg{color:var(--green)}
+/* process: a press route */
+.route{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;position:relative}
+.route::before{content:"";position:absolute;left:11px;right:0;top:11px;height:3px;background:var(--ink)}
+.route li{position:relative;padding-top:48px}
+.route .stop{position:absolute;top:0;left:0;width:25px;height:25px;border-radius:50%;background:var(--s);box-shadow:0 0 0 5px #fff}
+.route h3{margin-bottom:.45rem}
+.route p{color:var(--muted);font-size:.97rem}
 
-  /* Process */
-  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:52px;counter-reset:s}
-  .step{position:relative;padding-top:58px}
-  .step::before{counter-increment:s;content:"0" counter(s);position:absolute;top:0;left:0;font-size:2.4rem;font-weight:800;color:transparent;-webkit-text-stroke:1.5px var(--ink)}
-  .step::after{content:"";position:absolute;top:24px;left:72px;right:-14px;height:1px;background:repeating-linear-gradient(90deg,var(--ink) 0 6px,transparent 6px 12px)}
-  .step:last-child::after{display:none}
-  .step h3{font-size:1.08rem;margin-bottom:.5rem}
-  .step p{color:var(--muted);font-size:.93rem}
+/* contact */
+.contact{background:var(--ink);color:#fff}
+.contact .lead{color:#bdbdb7}
+.contact-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px}
+.info-list{list-style:none;margin-top:32px}
+.info-list li{padding:18px 0;border-bottom:1px solid #2e2e2e;display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px}
+.info-list span{color:#9a9a94;font-size:.95rem}
+.info-list a{text-decoration:none;font-weight:700;font-size:1.05rem}
+.info-list a:hover{color:var(--y)}
+form{background:#1e1e1e;padding:36px;display:grid;gap:16px;position:relative}
+label{font-size:.9rem;color:#c4c4be;display:grid;gap:6px}
+input,select{min-height:50px}
+input,select,textarea{width:100%;font:inherit;font-size:1rem;color:#fff;background:#141414;border:1px solid #3a3a3a;padding:.8rem 1rem;outline:none;transition:border-color .2s;border-radius:0}
+input:focus,textarea:focus,select:focus{border-color:var(--c)}
+textarea{min-height:130px;resize:vertical}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+form .btn{background:#fff;color:var(--ink);border-color:#fff}
+form .btn:hover{background:var(--y);border-color:var(--y)}
+form .btn:disabled{opacity:.6;cursor:wait}
+.form-status{font-size:.97rem;min-height:1.4em}
+.form-status.ok{color:#7ee2a0}
+.form-status.err{color:#ff8a8a}
+.map-wrap{margin-top:64px}
+.map{position:relative;height:400px;background:#1e1e1e;border:1px solid #2e2e2e}
+.map iframe{width:100%;height:100%;border:0;display:block}
+.map-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;color:#bdbdb7}
+.map-ph .btn{background:#fff;color:var(--ink);border-color:#fff}
+.map-ph .btn:hover{background:var(--y);border-color:var(--y)}
+.map-link{display:inline-block;margin-top:12px;color:#bdbdb7;font-size:.95rem;padding:6px 0}
+.map-link:hover{color:var(--y)}
 
-  /* Contact */
-  .contact{background:var(--ink);color:#fff}
-  .contact .eyebrow{color:#9a9a95}
-  .contact .lead{color:#b9b9b4}
-  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;margin-top:20px}
-  .info-list{list-style:none;margin-top:28px}
-  .info-list li{padding:18px 0;border-bottom:1px solid #2c2c2c;display:grid;grid-template-columns:120px 1fr;gap:16px}
-  .info-list span{color:#9a9a95;font-size:.85rem;text-transform:uppercase;letter-spacing:.1em;padding-top:2px}
-  .info-list a{text-decoration:none;font-weight:600}
-  .info-list a:hover{color:var(--y)}
-  .placeholder{border-bottom:1px dashed #777}
-  form{background:#1d1d1d;padding:36px;display:grid;gap:16px}
-  label{font-size:.82rem;color:#b9b9b4;display:grid;gap:6px}
-  input,select{min-height:48px}
-  input,select,textarea{width:100%;min-width:0}
-  form>*,.row2>*,label{min-width:0}
-  input,textarea,select{font:inherit;font-size:1rem;color:#fff;background:#141414;border:1px solid #333;padding:.85rem 1rem;outline:none;transition:.2s}
-  input:focus,textarea:focus,select:focus{border-color:var(--c)}
-  textarea{min-height:130px;resize:vertical}
-  .row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  form .btn{background:#fff;color:var(--ink);border-color:#fff;justify-content:center}
-  form .btn:hover{background:var(--y);border-color:var(--y)}
-  form .btn:disabled{opacity:.6;cursor:wait}
-  form{position:relative}
-  .form-status{font-size:.95rem;min-height:1.4em}
-  .form-status.ok{color:#7ee2a0}
-  .form-status.err{color:#ff8a8a}
+/* footer */
+footer{background:#0b0b0b;color:#9a9a94;font-size:.95rem;padding:64px 0 40px}
+.foot{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:40px}
+.foot .brand img{height:44px;width:auto;background:#fff;padding:6px 10px;box-sizing:content-box;margin-bottom:16px}
+.foot h4{color:#fff;font-size:.95rem;font-weight:700;margin-bottom:12px}
+.foot ul{list-style:none;display:grid;gap:4px}
+.foot a{color:#d6d6d0;text-decoration:none}
+.foot a:hover{color:#fff;text-decoration:underline}
+.foot button{background:none;border:0;color:#d6d6d0;font:inherit;cursor:pointer;padding:0;text-align:left}
+.foot button:hover{color:#fff;text-decoration:underline}
+.foot-bottom{margin-top:48px;padding-top:20px;border-top:1px solid #222;font-size:.88rem}
 
-  .map-wrap{margin-top:56px}
-  .map{position:relative;height:380px;background:#1d1d1d;border:1px solid #2c2c2c}
-  .map iframe{width:100%;height:100%;border:0;display:block;filter:grayscale(.15)}
-  .map-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;color:#b9b9b4;font-size:.95rem}
-  .map-ph .btn{background:#fff;color:var(--ink);border-color:#fff}
-  .map-ph .btn:hover{background:var(--y);border-color:var(--y)}
-  .map-link{display:inline-block;margin-top:12px;color:#b9b9b4;font-size:.9rem}
-  .map-link:hover{color:var(--y)}
-  .cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:100;max-width:760px;margin:0 auto;background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 10px 40px rgba(0,0,0,.25);padding:20px 22px;display:none;gap:18px;align-items:center}
-  .cookie.show{display:flex}
-  .cookie p{font-size:.9rem;line-height:1.5;flex:1}
-  .cookie .btns{display:flex;gap:10px;flex-shrink:0}
-  .cookie .btn{padding:.7rem 1.2rem;font-size:.88rem}
-  .cookie a{color:var(--blue);font-weight:600}
-  .foot a{color:inherit}
-  .foot button{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
-  @media (max-width:640px){.cookie{flex-direction:column;align-items:stretch}.cookie .btns .btn{flex:1;justify-content:center}.map{height:300px}}
-  footer{background:#0c0c0c;color:#8d8d88;font-size:.85rem;padding:36px 0}
-  .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+/* cookie banner & call button */
+.cookie{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:100;max-width:780px;margin:0 auto;background:#fff;color:var(--ink);border:2px solid var(--ink);padding:20px 22px;display:none;gap:18px;align-items:center}
+.cookie.show{display:flex}
+.cookie p{font-size:.92rem;line-height:1.5;flex:1}
+.cookie a{color:var(--blue);font-weight:700}
+.cookie .btns{display:flex;gap:10px;flex-shrink:0}
+.cookie .btn{min-height:46px;padding:0 1.2rem;font-size:.92rem}
+.call-fab{display:none}
+section[id]{scroll-margin-top:76px}
+h1,h2,h3,p,dd,li,.info-list span{overflow-wrap:break-word}
 
-  section[id]{scroll-margin-top:80px}
-  .hero-grid>*,.about-grid>*,.contact-grid>*,.steps>*,.svc{min-width:0}
-  h1,h2,h3,p,dd,li,.info-list span{overflow-wrap:break-word}
-  .call-fab{display:none}
-
-  /* Tablet & phone */
-  @media (max-width:900px){
-    section{padding:72px 0}
-    .hero{padding:64px 0 72px}
-    .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:44px}
-    .reg{max-width:260px}
-    .svc-grid{grid-template-columns:1fr}
-    .steps{grid-template-columns:1fr 1fr}
-    .step::after{display:none}
-    .nav{height:68px}
-    .nav ul{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;padding:8px 24px 16px;gap:0;border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.08)}
-    .nav ul.open{display:flex}
-    .nav ul li{border-bottom:1px solid var(--line)}
-    .nav ul li:last-child{border-bottom:0}
-    .nav ul a{display:block;padding:14px 0;font-size:1.05rem}
-    .nav ul a::after{display:none}
-    .nav .logo img{height:38px}
-    .nav-right{gap:10px}
-    .lang button{min-width:44px;min-height:40px;font-size:.85rem}
-    .burger{display:flex;align-items:center;justify-content:center;width:44px;height:44px;font-size:1.5rem;line-height:1;color:var(--ink)}
-    section[id]{scroll-margin-top:68px}
-    .info-list a{display:inline-block;padding:8px 0}
-    .map-link{padding:10px 0}
-    .foot button{padding:10px 0}
-    .call-fab{display:flex;align-items:center;gap:8px;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:90;background:var(--green);color:#fff;text-decoration:none;font-weight:700;font-size:.95rem;padding:0 20px 0 16px;height:52px;border-radius:26px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-    .call-fab svg{width:20px;height:20px}
-    body.ck-open .call-fab{display:none}
-    footer{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
-  }
-  /* Tablet only */
-  @media (min-width:600px) and (max-width:900px){
-    .svc-grid{grid-template-columns:1fr 1fr}
-    .values-grid{grid-template-columns:repeat(3,1fr)}
-    .value{padding:32px 22px}
-  }
-  /* Phone */
-  @media (max-width:599px){
-    .values-grid{grid-template-columns:1fr}
-    .value{padding:26px 22px 26px;border-right:0;border-bottom:1px solid #2c2c2c;display:grid;grid-template-columns:14px 1fr;column-gap:16px}
-    .value i{grid-row:span 2;margin:6px 0 0}
-    .value:last-child{border-bottom:0}
-  }
-  @media (max-width:520px){
-    .wrap{padding:0 20px}
-    section{padding:56px 0}
-    h2{font-size:1.75rem}
-    .lead{font-size:1rem}
-    .hero{padding:44px 0 52px}
-    .hero h1{font-size:2.4rem;margin:.8rem 0 1rem}
-    .hero .lead{margin-bottom:1.6rem}
-    .hero-actions{flex-direction:column}
-    .hero-actions .btn{justify-content:center}
-    .reg,.dots{display:none}
-    .hero-grid{gap:0}
-    .about-grid,.contact-grid{gap:32px}
-    .about-card{padding:24px 20px}
-    .about-card dl{gap:10px 16px;font-size:.9rem}
-    .svc-grid{margin-top:32px}
-    .svc{padding:24px 20px 26px;display:grid;grid-template-columns:44px 1fr;column-gap:16px;align-items:start}
-    .svc .num{grid-column:2}
-    .svc svg{grid-row:1 / span 3;grid-column:1;margin:2px 0 0;width:40px;height:40px}
-    .svc h3,.svc p{grid-column:2}
-    .svc h3{margin:.2rem 0 .4rem;font-size:1.1rem}
-    .steps{grid-template-columns:1fr;gap:22px;margin-top:32px}
-    .step{padding-top:0;padding-left:64px;min-height:44px}
-    .step::before{font-size:2rem;top:-4px}
-    .row2{grid-template-columns:1fr}
-    form{padding:22px 18px}
-    .info-list{margin-top:18px}
-    .info-list li{grid-template-columns:1fr;gap:2px;padding:14px 0}
-    .map-wrap{margin-top:40px}
-    .map{height:260px}
-    .foot{flex-direction:column;gap:10px}
-    .cookie{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));padding:16px}
-    .cookie p{font-size:.85rem}
-  }
+@media (max-width:1080px){
+  .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .hero-text{padding-right:36px}
+}
+@media (max-width:900px){
+  section{padding:76px 0}
+  .sec-head{grid-template-columns:1fr;gap:12px;margin-bottom:40px}
+  .hero-grid{grid-template-columns:1fr;min-height:0}
+  .hero-text{padding:52px 0 28px}
+  .bed{margin:0 -24px;padding:28px 20px}
+  .hero-actions-wrap{order:3}
+  .about-grid,.contact-grid{grid-template-columns:1fr;gap:44px}
+  .svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .route{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}
+  .route::before{display:none}
+  .route li::before{content:"";position:absolute;left:11px;right:-32px;top:11px;height:3px;background:var(--ink)}
+  .route li:nth-child(2n)::before{right:0}
+  .foot{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nav{height:68px}
+  .nav ul{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;padding:6px 24px 14px;gap:0;border-bottom:2px solid var(--ink)}
+  .nav ul.open{display:flex}
+  .nav ul li{border-bottom:1px solid var(--line)}
+  .nav ul li:last-child{border-bottom:0}
+  .nav ul a{display:block;padding:14px 0;font-size:1.1rem;border:0}
+  .nav .logo img{height:38px}
+  .nav-right{gap:10px}
+  .lang button{min-width:44px;min-height:42px}
+  .burger{display:flex;align-items:center;justify-content:center;width:44px;height:44px}
+  section[id]{scroll-margin-top:68px}
+  .info-list a{display:inline-block;padding:6px 0}
+  .call-fab{display:flex;align-items:center;gap:8px;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:90;background:var(--green);color:#fff;text-decoration:none;font-weight:700;padding:0 20px 0 16px;height:54px;border-radius:27px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .call-fab svg{width:20px;height:20px}
+  body.ck-open .call-fab{display:none}
+  footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+}
+@media (max-width:640px){
+  .values{grid-template-columns:1fr}
+  .value{padding:28px 24px 30px}
+  .cookie{flex-direction:column;align-items:stretch}
+  .cookie .btns .btn{flex:1}
+}
+@media (max-width:560px){
+  .wrap{padding:0 20px}
+  body{font-size:16px}
+  section{padding:60px 0}
+  h2{font-size:1.85rem}
+  .lead{font-size:1.02rem}
+  .hero-text{padding:40px 0 24px}
+  .hero h1{font-size:2.35rem;margin-bottom:1rem}
+  .hero .lead{margin-bottom:1.6rem}
+  .hero-actions{flex-direction:column}
+  .hero-facts{margin-top:1.6rem;gap:6px 20px}
+  .bed{margin:0 -20px;padding:20px 12px}
+  .svc-grid{grid-template-columns:1fr;gap:14px}
+  .svc{display:grid;grid-template-columns:120px minmax(0,1fr);padding:0;align-items:stretch}
+  .svc-pic{grid-row:span 2;margin:0;border-bottom:0;border-right:1px solid var(--line);padding:12px;display:flex;align-items:center}
+  .svc h3{padding:16px 16px 0}
+  .svc p{padding:4px 16px 16px;font-size:.93rem}
+  .route{grid-template-columns:1fr;row-gap:0}
+  .route li{padding:0 0 28px 48px}
+  .route li::before{left:11px;right:auto;top:12px;bottom:-12px;width:3px;height:auto}
+  .route li:last-child::before{display:none}
+  .row2{grid-template-columns:1fr}
+  form{padding:22px 18px}
+  .info-list li{grid-template-columns:1fr;gap:2px;padding:14px 0}
+  .map-wrap{margin-top:44px}
+  .map{height:280px}
+  .foot{grid-template-columns:1fr;gap:28px}
+  .cookie{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));padding:16px}
+  .cookie p{font-size:.88rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
 
-<div class="strip" aria-hidden="true"><span style="background:var(--c)"></span><span style="background:var(--m)"></span><span style="background:var(--y)"></span><span style="background:var(--ink)"></span><span style="background:var(--red)"></span><span style="background:var(--blue)"></span><span style="background:var(--green)"></span></div>
-
 <header>
   <div class="wrap nav">
-    <a href="#top" class="logo" aria-label="Advanced Printing Technology"><img src="assets/logo-full.png" alt="Advanced Printing Technology"></a>
+    <a href="#top" class="logo" aria-label="Advanced Printing Technology"><img src="assets/logo-full.png" alt="Advanced Printing Technology" width="366" height="125"></a>
     <ul id="menu">
       <li><a href="#about" data-i18n="nav.about">About</a></li>
       <li><a href="#services" data-i18n="nav.services">Services</a></li>
@@ -259,103 +254,80 @@
 </header>
 
 <main id="top">
-  <!-- HERO -->
   <section class="hero">
-    <div class="dots" aria-hidden="true"></div>
     <div class="wrap hero-grid">
-      <div>
-        <div class="eyebrow" data-i18n="hero.eyebrow">Printing house · Tbilisi, Georgia</div>
-        <h1 data-i18n-html="hero.title">Print that hits <em>the mark.</em></h1>
+      <div class="hero-text">
+        <h1 data-i18n-html="hero.title">Print that hits the mark.</h1>
         <p class="lead" data-i18n="hero.lead">Offset, digital and large-format printing, packaging and labels — from file check to the finished product, with precise colour and deadlines you can rely on.</p>
         <div class="hero-actions">
           <a href="#contact" class="btn btn-primary" data-i18n="hero.cta1">Request a quote</a>
           <a href="#services" class="btn btn-ghost" data-i18n="hero.cta2">Our services</a>
         </div>
+        <div class="hero-facts">
+          <a href="tel:+995591990535">+995 591 99 05 35</a>
+          <a href="mailto:info@apt-print.com">info@apt-print.com</a>
+          <span data-i18n="about.city">Tbilisi, Georgia</span>
+        </div>
       </div>
-      <div class="reg" aria-hidden="true">
-        <svg viewBox="0 0 400 400" fill="none" stroke="#141414" stroke-width="1.5">
-          <circle cx="200" cy="200" r="150"/>
-          <circle cx="200" cy="200" r="110" stroke-dasharray="3 6"/>
-          <line x1="200" y1="10" x2="200" y2="120"/><line x1="200" y1="280" x2="200" y2="390"/>
-          <line x1="10" y1="200" x2="120" y2="200"/><line x1="280" y1="200" x2="390" y2="200"/>
-          <circle cx="352" cy="48" r="10" fill="#00A3E0" stroke="none"/>
-          <circle cx="372" cy="48" r="10" fill="#E6007E" stroke="none" style="mix-blend-mode:multiply"/>
-          <circle cx="362" cy="64" r="10" fill="#FFE100" stroke="none" style="mix-blend-mode:multiply"/>
-        </svg>
-        <img src="assets/mark.png" alt="">
+      <div class="bed">
+        <svg viewBox="0 0 760 540" role="img" aria-label="Printed sheet with business cards, a brochure, a box, a label and a poster"><rect x="50" y="40" width="680" height="484" fill="#d6d6cf"/><rect x="40" y="28" width="680" height="484" fill="#fff"/><g stroke="#141414" stroke-width="1" fill="none"><circle cx="380.0" cy="46" r="8"/><circle cx="380.0" cy="46" r="4.0"/><path d="M367.0 46h26M380.0 33v26"/></g><g stroke="#141414" stroke-width="1" fill="none"><circle cx="380.0" cy="498" r="8"/><circle cx="380.0" cy="498" r="4.0"/><path d="M367.0 498h26M380.0 485v26"/></g><g stroke="#141414" stroke-width="1" fill="none"><circle cx="58" cy="270.0" r="8"/><circle cx="58" cy="270.0" r="4.0"/><path d="M45 270.0h26M58 257.0v26"/></g><g stroke="#141414" stroke-width="1" fill="none"><circle cx="702" cy="270.0" r="8"/><circle cx="702" cy="270.0" r="4.0"/><path d="M689 270.0h26M702 257.0v26"/></g><rect x="100" y="474" width="16" height="12" fill="#00A3E0" opacity="1"/><rect x="117" y="474" width="16" height="12" fill="#E6007E" opacity="1"/><rect x="134" y="474" width="16" height="12" fill="#FFE100" opacity="1"/><rect x="151" y="474" width="16" height="12" fill="#141414" opacity="1"/><rect x="168" y="474" width="16" height="12" fill="#D6262D" opacity="1"/><rect x="185" y="474" width="16" height="12" fill="#1F2FCF" opacity="1"/><rect x="202" y="474" width="16" height="12" fill="#1E7A33" opacity="1"/><rect x="219" y="474" width="16" height="12" fill="#00A3E0" opacity="0.45"/><rect x="236" y="474" width="16" height="12" fill="#E6007E" opacity="0.45"/><rect x="253" y="474" width="16" height="12" fill="#FFE100" opacity="0.45"/><rect x="270" y="474" width="16" height="12" fill="#141414" opacity="0.45"/><rect x="287" y="474" width="16" height="12" fill="#D6262D" opacity="0.45"/><rect x="304" y="474" width="16" height="12" fill="#1F2FCF" opacity="0.45"/><rect x="321" y="474" width="16" height="12" fill="#1E7A33" opacity="0.45"/><rect x="338" y="474" width="16" height="12" fill="#00A3E0" opacity="1"/><rect x="355" y="474" width="16" height="12" fill="#E6007E" opacity="1"/><rect x="372" y="474" width="16" height="12" fill="#FFE100" opacity="1"/><rect x="389" y="474" width="16" height="12" fill="#141414" opacity="1"/><rect x="406" y="474" width="16" height="12" fill="#D6262D" opacity="1"/><rect x="423" y="474" width="16" height="12" fill="#1F2FCF" opacity="1"/><rect x="440" y="474" width="16" height="12" fill="#1E7A33" opacity="1"/><rect x="457" y="474" width="16" height="12" fill="#00A3E0" opacity="0.45"/><rect x="474" y="474" width="16" height="12" fill="#E6007E" opacity="0.45"/><rect x="491" y="474" width="16" height="12" fill="#FFE100" opacity="0.45"/><rect x="508" y="474" width="16" height="12" fill="#141414" opacity="0.45"/><rect x="525" y="474" width="16" height="12" fill="#D6262D" opacity="0.45"/><rect x="542" y="474" width="16" height="12" fill="#1F2FCF" opacity="0.45"/><rect x="559" y="474" width="16" height="12" fill="#1E7A33" opacity="0.45"/><rect x="576" y="474" width="16" height="12" fill="#00A3E0" opacity="1"/><rect x="593" y="474" width="16" height="12" fill="#E6007E" opacity="1"/><rect x="610" y="474" width="16" height="12" fill="#FFE100" opacity="1"/><rect x="627" y="474" width="16" height="12" fill="#141414" opacity="1"/><rect x="644" y="474" width="16" height="12" fill="#D6262D" opacity="1"/><rect x="82" y="78" width="116" height="68" fill="#fff" stroke="#d9d9d2"/><rect x="92" y="90" width="16" height="16" fill="#D6262D"/><rect x="114" y="91" width="52" height="6" fill="#141414"/><rect x="114" y="101" width="34" height="4" fill="#bdbdb6"/><rect x="92" y="120" width="70" height="3" fill="#d0d0c9"/><rect x="92" y="128" width="49" height="3" fill="#d0d0c9"/><rect x="210" y="78" width="116" height="68" fill="#fff" stroke="#d9d9d2"/><rect x="220" y="90" width="16" height="16" fill="#1F2FCF"/><rect x="242" y="91" width="52" height="6" fill="#141414"/><rect x="242" y="101" width="34" height="4" fill="#bdbdb6"/><rect x="220" y="120" width="70" height="3" fill="#d0d0c9"/><rect x="220" y="128" width="49" height="3" fill="#d0d0c9"/><rect x="82" y="158" width="116" height="68" fill="#fff" stroke="#d9d9d2"/><rect x="92" y="170" width="16" height="16" fill="#1E7A33"/><rect x="114" y="171" width="52" height="6" fill="#141414"/><rect x="114" y="181" width="34" height="4" fill="#bdbdb6"/><rect x="92" y="200" width="70" height="3" fill="#d0d0c9"/><rect x="92" y="208" width="49" height="3" fill="#d0d0c9"/><rect x="210" y="158" width="116" height="68" fill="#fff" stroke="#d9d9d2"/><rect x="220" y="170" width="16" height="16" fill="#141414"/><rect x="242" y="171" width="52" height="6" fill="#141414"/><rect x="242" y="181" width="34" height="4" fill="#bdbdb6"/><rect x="220" y="200" width="70" height="3" fill="#d0d0c9"/><rect x="220" y="208" width="49" height="3" fill="#d0d0c9"/><g stroke="#8a8a84" stroke-width="1" fill="none"><path d="M78 78h-10M82 74v-10"/><path d="M78 226h-10M82 230v10"/><path d="M330 78h10M326 74v-10"/><path d="M330 226h10M326 230v10"/></g><rect x="368" y="78" width="310" height="196" fill="#fff" stroke="#d9d9d2"/><rect x="368" y="78" width="155.0" height="196" fill="#1F2FCF"/><circle cx="463.5" cy="170.0" r="46" fill="#00A3E0" opacity=".55"/><circle cx="425.5" cy="202.0" r="34" fill="#fff" opacity=".18"/><rect x="541.0" y="100" width="96" height="14" fill="#D6262D"/><rect x="541.0" y="128" width="118" height="4" fill="#cfcfc8"/><rect x="541.0" y="138" width="118" height="4" fill="#cfcfc8"/><rect x="541.0" y="148" width="118" height="4" fill="#cfcfc8"/><rect x="541.0" y="158" width="71" height="4" fill="#cfcfc8"/><rect x="541.0" y="182" width="118" height="4" fill="#cfcfc8"/><rect x="541.0" y="192" width="118" height="4" fill="#cfcfc8"/><rect x="541.0" y="202" width="118" height="4" fill="#cfcfc8"/><rect x="541.0" y="212" width="118" height="4" fill="#cfcfc8"/><rect x="541.0" y="222" width="71" height="4" fill="#cfcfc8"/><path d="M523.0 78v196" stroke="#9a9a94" stroke-dasharray="4 4"/><g stroke="#8a8a84" stroke-width="1" fill="none"><path d="M364 78h-10M368 74v-10"/><path d="M364 274h-10M368 278v10"/><path d="M682 78h10M678 74v-10"/><path d="M682 274h10M678 278v10"/></g><rect x="138" y="268" width="46" height="41" fill="#1E7A33" fill-opacity="0.16"/><rect x="92" y="309" width="46" height="41" fill="#1E7A33" fill-opacity="0.16"/><rect x="138" y="309" width="46" height="41" fill="#1E7A33" fill-opacity="0.9"/><rect x="184" y="309" width="46" height="41" fill="#1E7A33" fill-opacity="0.16"/><rect x="230" y="309" width="46" height="41" fill="#1E7A33" fill-opacity="0.16"/><rect x="138" y="351" width="46" height="41" fill="#1E7A33" fill-opacity="0.16"/><path d="M138 268L184 268L184 309L276 309L276 351L184 351L184 392L138 392L138 351L92 351L92 309L138 309Z" fill="none" stroke="#1E7A33" stroke-width="1.5"/><path d="M138 309h46M138 351h46M138 309v41M184 309v41M230 309v41" stroke="#fff" stroke-dasharray="3 3"/><rect x="148" y="321" width="26" height="5" fill="#fff"/><rect x="148" y="331" width="16" height="4" fill="#fff" opacity=".7"/><g stroke="#8a8a84" stroke-width="1" fill="none"><path d="M88 268h-10M92 264v-10"/><path d="M88 392.2h-10M92 396.2v10"/><path d="M280 268h10M276 264v-10"/><path d="M280 392.2h10M276 396.2v10"/></g><circle cx="430" cy="368" r="58" fill="#D6262D"/><circle cx="430" cy="368" r="49" fill="none" stroke="#fff" stroke-width="1.5"/><rect x="402" y="358" width="56" height="8" fill="#fff"/><rect x="412" y="372" width="36" height="5" fill="#fff" opacity=".75"/><g stroke="#8a8a84" stroke-width="1" fill="none"><path d="M368 310h-10M372 306v-10"/><path d="M368 426h-10M372 430v10"/><path d="M492 310h10M488 306v-10"/><path d="M492 426h10M488 430v10"/></g><rect x="534" y="300" width="144" height="140" fill="#141414"/><circle cx="644" cy="338" r="26" fill="#FFE100"/><circle cx="626" cy="350" r="26" fill="#E6007E" style="mix-blend-mode:multiply" opacity=".9"/><rect x="548" y="382" width="116" height="16" fill="#fff"/><rect x="548" y="404" width="84" height="16" fill="#fff"/><g stroke="#8a8a84" stroke-width="1" fill="none"><path d="M530 300h-10M534 296v-10"/><path d="M530 440h-10M534 444v10"/><path d="M682 300h10M678 296v-10"/><path d="M682 440h10M678 444v10"/></g></svg>
       </div>
     </div>
   </section>
 
-  <!-- VALUES -->
-  <section class="values">
-    <div class="wrap values-grid">
-      <div class="value"><i style="background:var(--red)"></i><b data-i18n="v1.t">Precise colour</b><p data-i18n="v1.d">Colour management and proofing so the print matches what you approved.</p></div>
-      <div class="value"><i style="background:var(--blue)"></i><b data-i18n="v2.t">Deadlines kept</b><p data-i18n="v2.d">Clear timelines agreed up front — and met.</p></div>
-      <div class="value"><i style="background:var(--green)"></i><b data-i18n="v3.t">One partner</b><p data-i18n="v3.d">Design, prepress, printing and finishing under one roof.</p></div>
-    </div>
+  <section class="values" aria-label="Why us">
+    <div class="value"><b data-i18n="v1.t">Precise colour</b><p data-i18n="v1.d">Colour management and proofing so the print matches what you approved.</p></div>
+    <div class="value"><b data-i18n="v2.t">Deadlines kept</b><p data-i18n="v2.d">Clear timelines agreed up front — and met.</p></div>
+    <div class="value"><b data-i18n="v3.t">One partner</b><p data-i18n="v3.d">Design, prepress, printing and finishing under one roof.</p></div>
   </section>
 
-  <!-- ABOUT -->
   <section id="about" class="about">
     <div class="wrap about-grid">
       <div>
-        <div class="eyebrow" data-i18n="about.eyebrow">About us</div>
         <h2 data-i18n="about.title">A modern printing house in Tbilisi</h2>
         <p class="lead" data-i18n="about.p1">Advanced Printing Technology combines modern printing equipment with careful prepress work to deliver commercial print, packaging and promotional materials for businesses of every size.</p>
         <p class="lead" data-i18n="about.p2">We check every file before it goes to press, advise on materials and finishing, and keep you informed at every step.</p>
       </div>
-      <div class="about-card">
+      <div class="spec">
+        <h3 data-i18n="company">Advanced Printing Technology LLC</h3>
         <dl>
-          <dt data-i18n="about.k1">Company</dt><dd data-i18n="company">Advanced Printing Technology LLC</dd>
           <dt data-i18n="about.k2">ID number</dt><dd>405906541</dd>
           <dt data-i18n="about.k3">Location</dt><dd data-i18n="about.city">Tbilisi, Georgia</dd>
           <dt data-i18n="about.k4">Languages</dt><dd data-i18n="about.langs">Georgian · English</dd>
+          <dt data-i18n="c.phone">Phone</dt><dd><a href="tel:+995591990535">+995 591 99 05 35</a></dd>
         </dl>
       </div>
     </div>
   </section>
 
-  <!-- SERVICES -->
   <section id="services" class="services">
     <div class="wrap">
-      <div class="eyebrow" data-i18n="svc.eyebrow">Services</div>
-      <h2 data-i18n="svc.title">What we print</h2>
-      <p class="lead" data-i18n="svc.lead">From a single business card to large production runs.</p>
+      <div class="sec-head">
+        <h2 data-i18n="svc.title">What we print</h2>
+        <p class="lead" data-i18n="svc.lead">From a single business card to large production runs.</p>
+      </div>
       <div class="svc-grid">
-        <article class="svc"><span class="num">01</span>
-          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="14" width="36" height="18"/><circle cx="16" cy="23" r="5"/><circle cx="32" cy="23" r="5"/><path d="M10 32v8h28v-8"/></svg>
-          <h3 data-i18n="s1.t">Offset printing</h3><p data-i18n="s1.d">Catalogues, brochures, magazines, leaflets and stationery in large runs with consistent quality.</p></article>
-        <article class="svc"><span class="num">02</span>
-          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="16" width="32" height="16" rx="2"/><path d="M14 16V6h20v10M14 28h20v14H14z"/><circle cx="35" cy="22" r="1.5" fill="currentColor"/></svg>
-          <h3 data-i18n="s2.t">Digital printing</h3><p data-i18n="s2.d">Fast short runs and personalised print — business cards, flyers, invitations, menus.</p></article>
-        <article class="svc"><span class="num">03</span>
-          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="8" width="40" height="24"/><path d="M14 32l-4 10M34 32l4 10M24 32v10M10 26l9-9 7 6 6-5 6 8"/></svg>
-          <h3 data-i18n="s3.t">Large format</h3><p data-i18n="s3.d">Banners, posters, roll-ups, signage and interior graphics for events and retail.</p></article>
-        <article class="svc"><span class="num">04</span>
-          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 4l18 9v22l-18 9-18-9V13z"/><path d="M6 13l18 9 18-9M24 22v22"/></svg>
-          <h3 data-i18n="s4.t">Packaging &amp; labels</h3><p data-i18n="s4.d">Boxes, branded packaging and self-adhesive labels for products of any shape.</p></article>
-        <article class="svc"><span class="num">05</span>
-          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><circle cx="24" cy="24" r="14"/><path d="M24 4v12M24 32v12M4 24h12M32 24h12"/><circle cx="24" cy="24" r="4"/></svg>
-          <h3 data-i18n="s5.t">Design &amp; prepress</h3><p data-i18n="s5.d">Layout, file preparation, colour separation and proofs before printing.</p></article>
-        <article class="svc"><span class="num">06</span>
-          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 40L40 8M14 8h-6v6M34 40h6v-6"/><circle cx="14" cy="34" r="5"/><circle cx="34" cy="14" r="5"/></svg>
-          <h3 data-i18n="s6.t">Finishing</h3><p data-i18n="s6.d">Cutting, die-cutting, lamination, UV varnish, foil stamping and binding.</p></article>
+        <article class="svc"><div class="svc-pic"><svg viewBox="0 0 160 104" aria-hidden="true"><rect x="44" y="30" width="84" height="62" fill="#d9d9d2"/><rect x="38" y="22" width="84" height="62" fill="#fff" stroke="#cfcfc8"/><rect x="32" y="14" width="84" height="62" fill="#fff" stroke="#cfcfc8"/><rect x="32" y="14" width="84" height="34" fill="#D6262D"/><circle cx="96" cy="31" r="12" fill="#fff" opacity=".35"/><rect x="40" y="56" width="60" height="3" fill="#cfcfc8"/><rect x="40" y="64" width="36" height="3" fill="#cfcfc8"/></svg></div><h3 data-i18n="s1.t">Offset printing</h3><p data-i18n="s1.d">Catalogues, brochures, magazines, leaflets and stationery in large runs with consistent quality.</p></article>
+        <article class="svc"><div class="svc-pic"><svg viewBox="0 0 160 104" aria-hidden="true"><g transform="rotate(-12 80 60)"><rect x="30" y="34" width="78" height="46" fill="#fff" stroke="#cfcfc8"/></g><g transform="rotate(-3 80 60)"><rect x="40" y="30" width="78" height="46" fill="#fff" stroke="#cfcfc8"/><rect x="48" y="38" width="12" height="12" fill="#1F2FCF"/><rect x="64" y="39" width="38" height="5" fill="#141414"/><rect x="64" y="47" width="24" height="3" fill="#bdbdb6"/><rect x="48" y="60" width="50" height="2" fill="#d0d0c9"/><rect x="48" y="66" width="30" height="2" fill="#d0d0c9"/></g><g transform="rotate(8 80 60)"><rect x="54" y="34" width="78" height="46" fill="#1F2FCF"/><rect x="62" y="44" width="40" height="5" fill="#fff"/><rect x="62" y="53" width="26" height="3" fill="#fff" opacity=".7"/></g></svg></div><h3 data-i18n="s2.t">Digital printing</h3><p data-i18n="s2.d">Fast short runs and personalised print — business cards, flyers, invitations, menus.</p></article>
+        <article class="svc"><div class="svc-pic"><svg viewBox="0 0 160 104" aria-hidden="true"><rect x="58" y="6" width="44" height="84" fill="#fff" stroke="#cfcfc8"/><rect x="58" y="6" width="44" height="30" fill="#1E7A33"/><rect x="64" y="44" width="32" height="6" fill="#141414"/><rect x="64" y="56" width="32" height="3" fill="#cfcfc8"/><rect x="64" y="63" width="32" height="3" fill="#cfcfc8"/><rect x="64" y="70" width="19" height="3" fill="#cfcfc8"/><rect x="50" y="90" width="60" height="8" fill="#141414"/><path d="M80 98v4M60 102h40" stroke="#141414" stroke-width="2"/></svg></div><h3 data-i18n="s3.t">Large format</h3><p data-i18n="s3.d">Banners, posters, roll-ups, signage and interior graphics for events and retail.</p></article>
+        <article class="svc"><div class="svc-pic"><svg viewBox="0 0 160 104" aria-hidden="true"><path d="M30 40l30-14 30 14-30 14z" fill="#e9e9e3" stroke="#bdbdb6"/><path d="M30 40v34l30 14V54z" fill="#D6262D"/><path d="M90 40v34L60 88V54z" fill="#b51f25"/><rect x="38" y="56" width="14" height="4" fill="#fff" transform="skewY(25)" transform-origin="38 56"/><circle cx="118" cy="66" r="22" fill="#fff" stroke="#cfcfc8"/><circle cx="118" cy="66" r="9" fill="#e9e9e3"/><path d="M118 44h26v44h-26" fill="none"/><rect x="104" y="20" width="28" height="16" rx="8" fill="#1E7A33"/></svg></div><h3 data-i18n="s4.t">Packaging &amp; labels</h3><p data-i18n="s4.d">Boxes, branded packaging and self-adhesive labels for products of any shape.</p></article>
+        <article class="svc"><div class="svc-pic"><svg viewBox="0 0 160 104" aria-hidden="true"><rect x="28" y="8" width="104" height="86" fill="#fff" stroke="#cfcfc8"/><rect x="40" y="20" width="56" height="44" fill="#1F2FCF"/><rect x="102" y="22" width="22" height="3" fill="#cfcfc8"/><rect x="102" y="30" width="22" height="3" fill="#cfcfc8"/><rect x="102" y="38" width="22" height="3" fill="#cfcfc8"/><rect x="102" y="46" width="13" height="3" fill="#cfcfc8"/><rect x="40" y="74" width="11" height="9" fill="#00A3E0"/><rect x="52" y="74" width="11" height="9" fill="#E6007E"/><rect x="64" y="74" width="11" height="9" fill="#FFE100"/><rect x="76" y="74" width="11" height="9" fill="#141414"/><rect x="88" y="74" width="11" height="9" fill="#D6262D"/><rect x="100" y="74" width="11" height="9" fill="#1F2FCF"/><rect x="112" y="74" width="11" height="9" fill="#1E7A33"/><g stroke="#141414" stroke-width="1" fill="none"><circle cx="116" cy="62" r="6"/><circle cx="116" cy="62" r="3.0"/><path d="M105 62h22M116 51v22"/></g></svg></div><h3 data-i18n="s5.t">Design &amp; prepress</h3><p data-i18n="s5.d">Layout, file preparation, colour separation and proofs before printing.</p></article>
+        <article class="svc"><div class="svc-pic"><svg viewBox="0 0 160 104" aria-hidden="true"><rect x="28" y="10" width="104" height="84" fill="#fff" stroke="#cfcfc8"/><rect x="44" y="24" width="72" height="56" rx="10" fill="#141414"/><rect x="38" y="18" width="84" height="68" rx="14" fill="none" stroke="#D6262D" stroke-dasharray="5 4" stroke-width="1.5"/><path d="M80 36l4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z" fill="#d4a82a"/><path d="M50 70l60-40" stroke="#fff" stroke-opacity=".25" stroke-width="6"/></svg></div><h3 data-i18n="s6.t">Finishing</h3><p data-i18n="s6.d">Cutting, die-cutting, lamination, UV varnish, foil stamping and binding.</p></article>
       </div>
     </div>
   </section>
 
-  <!-- PROCESS -->
   <section id="process">
     <div class="wrap">
-      <div class="eyebrow" data-i18n="proc.eyebrow">Process</div>
-      <h2 data-i18n="proc.title">How we work</h2>
-      <div class="steps">
-        <div class="step"><h3 data-i18n="p1.t">Brief &amp; quote</h3><p data-i18n="p1.d">Tell us about the job — we suggest materials, format and give a price.</p></div>
-        <div class="step"><h3 data-i18n="p2.t">File check &amp; proof</h3><p data-i18n="p2.d">We check your files and prepare a proof for approval.</p></div>
-        <div class="step"><h3 data-i18n="p3.t">Printing</h3><p data-i18n="p3.d">Production on the equipment best suited to your run and budget.</p></div>
-        <div class="step"><h3 data-i18n="p4.t">Finishing &amp; delivery</h3><p data-i18n="p4.d">Post-press, packing and delivery on the agreed date.</p></div>
+      <div class="sec-head">
+        <h2 data-i18n="proc.title">How we work</h2>
       </div>
+      <ol class="route">
+        <li><span class="stop" style="--s:var(--red)"></span><h3 data-i18n="p1.t">Brief &amp; quote</h3><p data-i18n="p1.d">Tell us about the job — we suggest materials, format and give a price.</p></li>
+        <li><span class="stop" style="--s:var(--blue)"></span><h3 data-i18n="p2.t">File check &amp; proof</h3><p data-i18n="p2.d">We check your files and prepare a proof for approval.</p></li>
+        <li><span class="stop" style="--s:var(--green)"></span><h3 data-i18n="p3.t">Printing</h3><p data-i18n="p3.d">Production on the equipment best suited to your run and budget.</p></li>
+        <li><span class="stop" style="--s:var(--ink)"></span><h3 data-i18n="p4.t">Finishing &amp; delivery</h3><p data-i18n="p4.d">Post-press, packing and delivery on the agreed date.</p></li>
+      </ol>
     </div>
   </section>
 
@@ -363,11 +335,9 @@
   <section id="contact" class="contact">
     <div class="wrap contact-grid">
       <div>
-        <div class="eyebrow" data-i18n="c.eyebrow">Contact</div>
         <h2 data-i18n="c.title">Let's discuss your project</h2>
         <p class="lead" data-i18n="c.lead">Send us the details and we will get back to you with a quote.</p>
         <ul class="info-list">
-          <!-- TODO: replace placeholders with the client's real contacts -->
           <li><span data-i18n="c.phone">Phone</span><a href="tel:+995591990535">+995 591 99 05 35</a></li>
           <li><span>Email</span><a href="mailto:info@apt-print.com" id="mail">info@apt-print.com</a></li>
           <li><span data-i18n="c.addr">Address</span><div data-i18n="c.address">1 Nino and Ilia Nakashidze St. (former Avlevi St.), Building 3, Krtsanisi district, Tbilisi, Georgia</div></li>
@@ -404,9 +374,37 @@
 </main>
 
 <footer>
-  <div class="wrap foot">
-    <div>© <span id="yr"></span> <span data-i18n="company">Advanced Printing Technology LLC</span> · <span data-i18n="f.id">ID</span> 405906541</div>
-    <div><span data-i18n="c.address">1 Nino and Ilia Nakashidze St. (former Avlevi St.), Building 3, Krtsanisi district, Tbilisi, Georgia</span> · <a href="privacy.html" data-i18n="pp.link">Privacy Policy</a> · <button type="button" id="cookieSettings" data-i18n="ck.settings">Cookie settings</button></div>
+  <div class="wrap">
+    <div class="foot">
+      <div class="brand">
+        <img src="assets/logo-full.png" alt="Advanced Printing Technology" width="366" height="125">
+        <div data-i18n="company">Advanced Printing Technology LLC</div>
+        <div><span data-i18n="f.id">ID</span> 405906541</div>
+      </div>
+      <div>
+        <ul>
+          <li><a href="#about" data-i18n="nav.about">About</a></li>
+          <li><a href="#services" data-i18n="nav.services">Services</a></li>
+          <li><a href="#process" data-i18n="nav.process">How we work</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="nav.contact">Contact</h4>
+        <ul>
+          <li><a href="tel:+995591990535">+995 591 99 05 35</a></li>
+          <li><a href="mailto:info@apt-print.com">info@apt-print.com</a></li>
+          <li data-i18n="c.address">1 Nino and Ilia Nakashidze St. (former Avlevi St.), Building 3, Krtsanisi district, Tbilisi, Georgia</li>
+        </ul>
+      </div>
+      <div>
+        <ul>
+          <li><a href="privacy.html" data-i18n="pp.link">Privacy Policy</a></li>
+          <li><button type="button" id="cookieSettings" data-i18n="ck.settings">Cookie settings</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">© <span id="yr"></span> <span data-i18n="company">Advanced Printing Technology LLC</span></div>
   </div>
 </footer>
 
@@ -426,7 +424,7 @@ const T = {
     company:"Advanced Printing Technology LLC",
     "nav.about":"About","nav.services":"Services","nav.process":"How we work","nav.contact":"Contact",
     "hero.eyebrow":"Printing house · Tbilisi, Georgia",
-    "hero.title":"Print that hits <em>the mark.</em>",
+    "hero.title":"Print that hits the mark.",
     "hero.lead":"Offset, digital and large-format printing, packaging and labels — from file check to the finished product, with precise colour and deadlines you can rely on.",
     "hero.cta1":"Request a quote","hero.cta2":"Our services",
     "v1.t":"Precise colour","v1.d":"Colour management and proofing so the print matches what you approved.",
@@ -463,7 +461,7 @@ const T = {
     company:"შპს ედვენსდ პრინტინგ ტექნოლოჯი",
     "nav.about":"ჩვენ შესახებ","nav.services":"სერვისები","nav.process":"როგორ ვმუშაობთ","nav.contact":"კონტაქტი",
     "hero.eyebrow":"სტამბა · თბილისი, საქართველო",
-    "hero.title":"ბეჭდვა, რომელიც <em>ზუსტად მიზანშია.</em>",
+    "hero.title":"ბეჭდვა, რომელიც ზუსტად მიზანშია.",
     "hero.lead":"ოფსეტური, ციფრული და ფართოფორმატიანი ბეჭდვა, შეფუთვა და ეტიკეტები — ფაილის შემოწმებიდან მზა პროდუქციამდე, ზუსტი ფერით და დაცული ვადებით.",
     "hero.cta1":"ფასის მოთხოვნა","hero.cta2":"ჩვენი სერვისები",
     "v1.t":"ზუსტი ფერი","v1.d":"ფერის მართვა და საცდელი ანაბეჭდი — შედეგი ზუსტად ისეთია, როგორიც დაამტკიცეთ.",
