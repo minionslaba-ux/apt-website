@@ -146,6 +146,8 @@
   .cookie p{font-size:.9rem;line-height:1.5;flex:1}
   .cookie .btns{display:flex;gap:10px;flex-shrink:0}
   .cookie .btn{padding:.7rem 1.2rem;font-size:.88rem}
+  .cookie a{color:var(--blue);font-weight:600}
+  .foot a{color:inherit}
   .foot button{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:0}
   @media (max-width:640px){.cookie{flex-direction:column;align-items:stretch}.cookie .btns .btn{flex:1;justify-content:center}.map{height:300px}}
   footer{background:#0c0c0c;color:#8d8d88;font-size:.85rem;padding:36px 0}
@@ -404,14 +406,14 @@
 <footer>
   <div class="wrap foot">
     <div>© <span id="yr"></span> <span data-i18n="company">Advanced Printing Technology LLC</span> · <span data-i18n="f.id">ID</span> 405906541</div>
-    <div><span data-i18n="c.address">1 Nino and Ilia Nakashidze St. (former Avlevi St.), Building 3, Krtsanisi district, Tbilisi, Georgia</span> · <button type="button" id="cookieSettings" data-i18n="ck.settings">Cookie settings</button></div>
+    <div><span data-i18n="c.address">1 Nino and Ilia Nakashidze St. (former Avlevi St.), Building 3, Krtsanisi district, Tbilisi, Georgia</span> · <a href="privacy.html" data-i18n="pp.link">Privacy Policy</a> · <button type="button" id="cookieSettings" data-i18n="ck.settings">Cookie settings</button></div>
   </div>
 </footer>
 
 <a class="call-fab" href="tel:+995591990535" aria-label="Call +995 591 99 05 35"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span data-i18n="fab.call">Call</span></a>
 
 <div class="cookie" id="cookie" role="dialog" aria-live="polite" aria-label="Cookies">
-  <p data-i18n="ck.text">We use cookies only for the embedded Google Map. You can accept them or continue without — the map will then not load until you allow it.</p>
+  <p data-i18n-html="ck.text">We use cookies only for the embedded Google Map. You can accept them or continue without — the map will then not load until you allow it. <a href="privacy.html">Privacy Policy</a></p>
   <div class="btns">
     <button class="btn btn-ghost" type="button" id="ckNo" data-i18n="ck.no">Decline</button>
     <button class="btn btn-primary" type="button" id="ckYes" data-i18n="ck.yes">Accept</button>
@@ -455,7 +457,7 @@ const T = {
     "f.msgph":"Quantity, format, paper, deadline…","f.send":"Send request","f.id":"ID",
     "f.sending":"Sending…","f.ok":"Thank you! Your request has been sent. We will contact you shortly.","f.err":"Sorry, the request could not be sent. Please call us or write to info@apt-print.com.",
     "map.note":"The map is provided by Google and uses cookies.","map.show":"Show map","map.open":"Open in Google Maps ↗",
-    "ck.text":"We use cookies only for the embedded Google Map. You can accept them or continue without — the map will then not load until you allow it.","ck.yes":"Accept","ck.no":"Decline","ck.settings":"Cookie settings","fab.call":"Call"
+    "ck.text":"We use cookies only for the embedded Google Map. You can accept them or continue without — the map will then not load until you allow it. <a href='privacy.html'>Privacy Policy</a>","ck.yes":"Accept","ck.no":"Decline","ck.settings":"Cookie settings","fab.call":"Call","pp.link":"Privacy Policy"
   },
   ka:{
     company:"შპს ედვენსდ პრინტინგ ტექნოლოჯი",
@@ -492,7 +494,7 @@ const T = {
     "f.msgph":"რაოდენობა, ფორმატი, ქაღალდი, ვადა…","f.send":"მოთხოვნის გაგზავნა","f.id":"ს/კ",
     "f.sending":"იგზავნება…","f.ok":"გმადლობთ! თქვენი მოთხოვნა გაიგზავნა. მალე დაგიკავშირდებით.","f.err":"სამწუხაროდ, მოთხოვნა ვერ გაიგზავნა. დაგვირეკეთ ან მოგვწერეთ info@apt-print.com-ზე.",
     "map.note":"რუკას უზრუნველყოფს Google და ის იყენებს cookie-ფაილებს.","map.show":"რუკის ჩვენება","map.open":"გახსნა Google Maps-ში ↗",
-    "ck.text":"cookie-ფაილებს ვიყენებთ მხოლოდ ჩაშენებული Google რუკისთვის. შეგიძლიათ დაეთანხმოთ ან გააგრძელოთ მათ გარეშე — ამ შემთხვევაში რუკა არ ჩაიტვირთება, სანამ არ დაუშვებთ.","ck.yes":"თანხმობა","ck.no":"უარი","ck.settings":"cookie-ს პარამეტრები","fab.call":"დარეკვა"
+    "ck.text":"cookie-ფაილებს ვიყენებთ მხოლოდ ჩაშენებული Google რუკისთვის. შეგიძლიათ დაეთანხმოთ ან გააგრძელოთ მათ გარეშე — ამ შემთხვევაში რუკა არ ჩაიტვირთება, სანამ არ დაუშვებთ. <a href='privacy.html'>კონფიდენციალურობის პოლიტიკა</a>","ck.yes":"თანხმობა","ck.no":"უარი","ck.settings":"cookie-ს პარამეტრები","fab.call":"დარეკვა","pp.link":"კონფიდენციალურობა"
   }
 };
 const TITLES={ka:"Advanced Printing Technology — სტამბა თბილისში",en:"Advanced Printing Technology — Printing house in Tbilisi"};
