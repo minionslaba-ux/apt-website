@@ -1,6 +1,6 @@
 # Advanced Printing Technology — сайт
 
-Одностраничный сайт типографии Advanced Printing Technology LLC (Тбилиси) на грузинском, английском и русском языках.
+Одностраничный сайт типографии Advanced Printing Technology LLC (Тбилиси) на английском языке (грузинская и русская версии — позже).
 
 Статический HTML, без сборки: откройте `index.html` или разместите папку на любом хостинге (GitHub Pages, Netlify и т. п.).
 

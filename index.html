@@ -1,25 +1,24 @@
 <!DOCTYPE html>
-<html lang="ka">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Advanced Printing Technology — ბეჭდვა თბილისში</title>
+<title>Advanced Printing Technology — Printing house in Tbilisi</title>
 <meta name="description" content="Advanced Printing Technology LLC — offset, digital and large-format printing, packaging, labels, design and prepress in Tbilisi, Georgia.">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Noto+Sans+Georgian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
     --red:#D6262D; --blue:#1F2FCF; --green:#1E7A33; --ink:#141414;
     --c:#00A3E0; --m:#E6007E; --y:#FFE100;
     --paper:#FAFAF7; --line:#E4E4DF; --muted:#5E5E5A;
-    --font: "Montserrat","Noto Sans Georgian",system-ui,sans-serif;
+    --font: "Montserrat",system-ui,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{font-family:var(--font);color:var(--ink);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
-  html[lang="ka"] body{--font:"Noto Sans Georgian","Montserrat",system-ui,sans-serif}
   a{color:inherit}
   img{max-width:100%;display:block}
   .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
@@ -47,9 +46,6 @@
   .nav ul a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:var(--red);transition:.2s}
   .nav ul a:hover::after{width:100%}
   .nav-right{display:flex;align-items:center;gap:18px}
-  .lang{display:flex;border:1px solid var(--line)}
-  .lang button{background:none;border:0;padding:.4rem .6rem;font:600 .78rem var(--font);cursor:pointer;color:var(--muted)}
-  .lang button.active{background:var(--ink);color:#fff}
   .burger{display:none;background:none;border:0;font-size:1.6rem;cursor:pointer}
 
   /* Hero */
@@ -153,15 +149,12 @@
   <div class="wrap nav">
     <a href="#top" class="logo" aria-label="Advanced Printing Technology"><img src="assets/logo-full.png" alt="Advanced Printing Technology"></a>
     <ul id="menu">
-      <li><a href="#about" data-i18n="nav.about"></a></li>
-      <li><a href="#services" data-i18n="nav.services"></a></li>
-      <li><a href="#process" data-i18n="nav.process"></a></li>
-      <li><a href="#contact" data-i18n="nav.contact"></a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">How we work</a></li>
+      <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="nav-right">
-      <div class="lang" role="group" aria-label="Language">
-        <button data-lang="ka">ქა</button><button data-lang="en">EN</button><button data-lang="ru">RU</button>
-      </div>
       <button class="burger" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
     </div>
   </div>
@@ -173,12 +166,12 @@
     <div class="dots" aria-hidden="true"></div>
     <div class="wrap hero-grid">
       <div>
-        <div class="eyebrow" data-i18n="hero.eyebrow"></div>
-        <h1 data-i18n-html="hero.title"></h1>
-        <p class="lead" data-i18n="hero.lead"></p>
+        <div class="eyebrow">Printing house · Tbilisi, Georgia</div>
+        <h1>Print that hits <em>the mark.</em></h1>
+        <p class="lead">Offset, digital and large-format printing, packaging and labels — from file check to the finished product, with precise colour and deadlines you can rely on.</p>
         <div class="hero-actions">
-          <a href="#contact" class="btn btn-primary" data-i18n="hero.cta1"></a>
-          <a href="#services" class="btn btn-ghost" data-i18n="hero.cta2"></a>
+          <a href="#contact" class="btn btn-primary">Request a quote</a>
+          <a href="#services" class="btn btn-ghost">Our services</a>
         </div>
       </div>
       <div class="reg" aria-hidden="true">
@@ -199,9 +192,9 @@
   <!-- VALUES -->
   <section class="values">
     <div class="wrap values-grid">
-      <div class="value"><i style="background:var(--red)"></i><b data-i18n="v1.t"></b><p data-i18n="v1.d"></p></div>
-      <div class="value"><i style="background:var(--blue)"></i><b data-i18n="v2.t"></b><p data-i18n="v2.d"></p></div>
-      <div class="value"><i style="background:var(--green)"></i><b data-i18n="v3.t"></b><p data-i18n="v3.d"></p></div>
+      <div class="value"><i style="background:var(--red)"></i><b>Precise colour</b><p>Colour management and proofing so the print matches what you approved.</p></div>
+      <div class="value"><i style="background:var(--blue)"></i><b>Deadlines kept</b><p>Clear timelines agreed up front — and met.</p></div>
+      <div class="value"><i style="background:var(--green)"></i><b>One partner</b><p>Design, prepress, printing and finishing under one roof.</p></div>
     </div>
   </section>
 
@@ -209,17 +202,17 @@
   <section id="about" class="about">
     <div class="wrap about-grid">
       <div>
-        <div class="eyebrow" data-i18n="about.eyebrow"></div>
-        <h2 data-i18n="about.title"></h2>
-        <p class="lead" data-i18n="about.p1"></p>
-        <p class="lead" data-i18n="about.p2"></p>
+        <div class="eyebrow">About us</div>
+        <h2>A modern printing house in Tbilisi</h2>
+        <p class="lead">Advanced Printing Technology combines modern printing equipment with careful prepress work to deliver commercial print, packaging and promotional materials for businesses of every size.</p>
+        <p class="lead">We check every file before it goes to press, advise on materials and finishing, and keep you informed at every step.</p>
       </div>
       <div class="about-card">
         <dl>
-          <dt data-i18n="about.k1"></dt><dd data-i18n="company"></dd>
-          <dt data-i18n="about.k2"></dt><dd>405906541</dd>
-          <dt data-i18n="about.k3"></dt><dd data-i18n="about.city"></dd>
-          <dt data-i18n="about.k4"></dt><dd data-i18n="about.langs"></dd>
+          <dt>Company</dt><dd>Advanced Printing Technology LLC</dd>
+          <dt>ID number</dt><dd>405906541</dd>
+          <dt>Location</dt><dd>Tbilisi, Georgia</dd>
+          <dt>Languages</dt><dd>Georgian · English · Russian</dd>
         </dl>
       </div>
     </div>
@@ -228,28 +221,28 @@
   <!-- SERVICES -->
   <section id="services" class="services">
     <div class="wrap">
-      <div class="eyebrow" data-i18n="svc.eyebrow"></div>
-      <h2 data-i18n="svc.title"></h2>
-      <p class="lead" data-i18n="svc.lead"></p>
+      <div class="eyebrow">Services</div>
+      <h2>What we print</h2>
+      <p class="lead">From a single business card to large production runs.</p>
       <div class="svc-grid">
         <article class="svc"><span class="num">01</span>
           <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="14" width="36" height="18"/><circle cx="16" cy="23" r="5"/><circle cx="32" cy="23" r="5"/><path d="M10 32v8h28v-8"/></svg>
-          <h3 data-i18n="s1.t"></h3><p data-i18n="s1.d"></p></article>
+          <h3>Offset printing</h3><p>Catalogues, brochures, magazines, leaflets and stationery in large runs with consistent quality.</p></article>
         <article class="svc"><span class="num">02</span>
           <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="16" width="32" height="16" rx="2"/><path d="M14 16V6h20v10M14 28h20v14H14z"/><circle cx="35" cy="22" r="1.5" fill="currentColor"/></svg>
-          <h3 data-i18n="s2.t"></h3><p data-i18n="s2.d"></p></article>
+          <h3>Digital printing</h3><p>Fast short runs and personalised print — business cards, flyers, invitations, menus.</p></article>
         <article class="svc"><span class="num">03</span>
           <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="8" width="40" height="24"/><path d="M14 32l-4 10M34 32l4 10M24 32v10M10 26l9-9 7 6 6-5 6 8"/></svg>
-          <h3 data-i18n="s3.t"></h3><p data-i18n="s3.d"></p></article>
+          <h3>Large format</h3><p>Banners, posters, roll-ups, signage and interior graphics for events and retail.</p></article>
         <article class="svc"><span class="num">04</span>
           <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M24 4l18 9v22l-18 9-18-9V13z"/><path d="M6 13l18 9 18-9M24 22v22"/></svg>
-          <h3 data-i18n="s4.t"></h3><p data-i18n="s4.d"></p></article>
+          <h3>Packaging &amp; labels</h3><p>Boxes, branded packaging and self-adhesive labels for products of any shape.</p></article>
         <article class="svc"><span class="num">05</span>
           <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><circle cx="24" cy="24" r="14"/><path d="M24 4v12M24 32v12M4 24h12M32 24h12"/><circle cx="24" cy="24" r="4"/></svg>
-          <h3 data-i18n="s5.t"></h3><p data-i18n="s5.d"></p></article>
+          <h3>Design &amp; prepress</h3><p>Layout, file preparation, colour separation and proofs before printing.</p></article>
         <article class="svc"><span class="num">06</span>
           <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 40L40 8M14 8h-6v6M34 40h6v-6"/><circle cx="14" cy="34" r="5"/><circle cx="34" cy="14" r="5"/></svg>
-          <h3 data-i18n="s6.t"></h3><p data-i18n="s6.d"></p></article>
+          <h3>Finishing</h3><p>Cutting, die-cutting, lamination, UV varnish, foil stamping and binding.</p></article>
       </div>
     </div>
   </section>
@@ -257,13 +250,13 @@
   <!-- PROCESS -->
   <section id="process">
     <div class="wrap">
-      <div class="eyebrow" data-i18n="proc.eyebrow"></div>
-      <h2 data-i18n="proc.title"></h2>
+      <div class="eyebrow">Process</div>
+      <h2>How we work</h2>
       <div class="steps">
-        <div class="step"><h3 data-i18n="p1.t"></h3><p data-i18n="p1.d"></p></div>
-        <div class="step"><h3 data-i18n="p2.t"></h3><p data-i18n="p2.d"></p></div>
-        <div class="step"><h3 data-i18n="p3.t"></h3><p data-i18n="p3.d"></p></div>
-        <div class="step"><h3 data-i18n="p4.t"></h3><p data-i18n="p4.d"></p></div>
+        <div class="step"><h3>Brief &amp; quote</h3><p>Tell us about the job — we suggest materials, format and give a price.</p></div>
+        <div class="step"><h3>File check &amp; proof</h3><p>We check your files and prepare a proof for approval.</p></div>
+        <div class="step"><h3>Printing</h3><p>Production on the equipment best suited to your run and budget.</p></div>
+        <div class="step"><h3>Finishing &amp; delivery</h3><p>Post-press, packing and delivery on the agreed date.</p></div>
       </div>
     </div>
   </section>
@@ -272,30 +265,30 @@
   <section id="contact" class="contact">
     <div class="wrap contact-grid">
       <div>
-        <div class="eyebrow" data-i18n="c.eyebrow"></div>
-        <h2 data-i18n="c.title"></h2>
-        <p class="lead" data-i18n="c.lead"></p>
+        <div class="eyebrow">Contact</div>
+        <h2>Let's discuss your project</h2>
+        <p class="lead">Send us the details and we will get back to you with a quote.</p>
         <ul class="info-list">
-          <!-- TODO: заменить плейсхолдеры реальными контактами клиента -->
-          <li><span data-i18n="c.phone"></span><a href="tel:+995000000000" class="placeholder">+995 000 00 00 00</a></li>
+          <!-- TODO: replace placeholders with the client's real contacts -->
+          <li><span>Phone</span><a href="tel:+995000000000" class="placeholder">+995 000 00 00 00</a></li>
           <li><span>Email</span><a href="mailto:info@example.ge" class="placeholder" id="mail">info@example.ge</a></li>
-          <li><span data-i18n="c.addr"></span><div data-i18n="c.address"></div></li>
-          <li><span data-i18n="c.hours"></span><div data-i18n="c.hoursv"></div></li>
+          <li><span>Address</span><div>1 Nino and Ilia Nakashidze St., Krtsanisi district, Tbilisi, Georgia</div></li>
+          <li><span>Hours</span><div>Mon–Fri, 10:00–19:00</div></li>
         </ul>
       </div>
       <form id="quote">
         <div class="row2">
-          <label><span data-i18n="f.name"></span><input name="name" required></label>
-          <label><span data-i18n="f.contact"></span><input name="contact" required></label>
+          <label><span>Name</span><input name="name" required></label>
+          <label><span>Phone or email</span><input name="contact" required></label>
         </div>
-        <label><span data-i18n="f.type"></span>
+        <label><span>What do you need?</span>
           <select name="type">
-            <option data-i18n="s1.t"></option><option data-i18n="s2.t"></option><option data-i18n="s3.t"></option>
-            <option data-i18n="s4.t"></option><option data-i18n="s5.t"></option><option data-i18n="s6.t"></option>
+            <option>Offset printing</option><option>Digital printing</option><option>Large format</option>
+            <option>Packaging &amp; labels</option><option>Design &amp; prepress</option><option>Finishing</option>
           </select>
         </label>
-        <label><span data-i18n="f.msg"></span><textarea name="msg" data-i18n-ph="f.msgph"></textarea></label>
-        <button class="btn" type="submit" data-i18n="f.send"></button>
+        <label><span>Details</span><textarea name="msg" placeholder="Quantity, format, paper, deadline…"></textarea></label>
+        <button class="btn" type="submit">Send request</button>
       </form>
     </div>
   </section>
@@ -303,133 +296,16 @@
 
 <footer>
   <div class="wrap foot">
-    <div>© <span id="yr"></span> <span data-i18n="company"></span> · <span data-i18n="f.id"></span> 405906541</div>
-    <div data-i18n="c.address"></div>
+    <div>© <span id="yr"></span> <span>Advanced Printing Technology LLC</span> · <span>ID</span> 405906541</div>
+    <div>1 Nino and Ilia Nakashidze St., Krtsanisi district, Tbilisi, Georgia</div>
   </div>
 </footer>
 
 <script>
-const T = {
-  en:{
-    company:"Advanced Printing Technology LLC",
-    "nav.about":"About","nav.services":"Services","nav.process":"How we work","nav.contact":"Contact",
-    "hero.eyebrow":"Printing house · Tbilisi, Georgia",
-    "hero.title":"Print that hits <em>the mark.</em>",
-    "hero.lead":"Offset, digital and large-format printing, packaging and labels — from file check to the finished product, with precise colour and deadlines you can rely on.",
-    "hero.cta1":"Request a quote","hero.cta2":"Our services",
-    "v1.t":"Precise colour","v1.d":"Colour management and proofing so the print matches what you approved.",
-    "v2.t":"Deadlines kept","v2.d":"Clear timelines agreed up front — and met.",
-    "v3.t":"One partner","v3.d":"Design, prepress, printing and finishing under one roof.",
-    "about.eyebrow":"About us","about.title":"A modern printing house in Tbilisi",
-    "about.p1":"Advanced Printing Technology combines modern printing equipment with careful prepress work to deliver commercial print, packaging and promotional materials for businesses of every size.",
-    "about.p2":"We check every file before it goes to press, advise on materials and finishing, and keep you informed at every step.",
-    "about.k1":"Company","about.k2":"ID number","about.k3":"Location","about.k4":"Languages",
-    "about.city":"Tbilisi, Georgia","about.langs":"Georgian · English · Russian",
-    "svc.eyebrow":"Services","svc.title":"What we print","svc.lead":"From a single business card to large production runs.",
-    "s1.t":"Offset printing","s1.d":"Catalogues, brochures, magazines, leaflets and stationery in large runs with consistent quality.",
-    "s2.t":"Digital printing","s2.d":"Fast short runs and personalised print — business cards, flyers, invitations, menus.",
-    "s3.t":"Large format","s3.d":"Banners, posters, roll-ups, signage and interior graphics for events and retail.",
-    "s4.t":"Packaging & labels","s4.d":"Boxes, branded packaging and self-adhesive labels for products of any shape.",
-    "s5.t":"Design & prepress","s5.d":"Layout, file preparation, colour separation and proofs before printing.",
-    "s6.t":"Finishing","s6.d":"Cutting, die-cutting, lamination, UV varnish, foil stamping and binding.",
-    "proc.eyebrow":"Process","proc.title":"How we work",
-    "p1.t":"Brief & quote","p1.d":"Tell us about the job — we suggest materials, format and give a price.",
-    "p2.t":"File check & proof","p2.d":"We check your files and prepare a proof for approval.",
-    "p3.t":"Printing","p3.d":"Production on the equipment best suited to your run and budget.",
-    "p4.t":"Finishing & delivery","p4.d":"Post-press, packing and delivery on the agreed date.",
-    "c.eyebrow":"Contact","c.title":"Let's discuss your project","c.lead":"Send us the details and we will get back to you with a quote.",
-    "c.phone":"Phone","c.addr":"Address","c.hours":"Hours",
-    "c.address":"1 Nino and Ilia Nakashidze St., Krtsanisi district, Tbilisi, Georgia",
-    "c.hoursv":"Mon–Fri, 10:00–19:00",
-    "f.name":"Name","f.contact":"Phone or email","f.type":"What do you need?","f.msg":"Details",
-    "f.msgph":"Quantity, format, paper, deadline…","f.send":"Send request","f.id":"ID"
-  },
-  ka:{
-    company:"შპს ედვენსდ პრინტინგ ტექნოლოჯი",
-    "nav.about":"ჩვენ შესახებ","nav.services":"სერვისები","nav.process":"როგორ ვმუშაობთ","nav.contact":"კონტაქტი",
-    "hero.eyebrow":"სტამბა · თბილისი, საქართველო",
-    "hero.title":"ბეჭდვა, რომელიც <em>ზუსტად მიზანშია.</em>",
-    "hero.lead":"ოფსეტური, ციფრული და ფართოფორმატიანი ბეჭდვა, შეფუთვა და ეტიკეტები — ფაილის შემოწმებიდან მზა პროდუქციამდე, ზუსტი ფერით და დაცული ვადებით.",
-    "hero.cta1":"ფასის მოთხოვნა","hero.cta2":"ჩვენი სერვისები",
-    "v1.t":"ზუსტი ფერი","v1.d":"ფერის მართვა და საცდელი ანაბეჭდი — შედეგი ზუსტად ისეთია, როგორიც დაამტკიცეთ.",
-    "v2.t":"დაცული ვადები","v2.d":"წინასწარ შეთანხმებული ვადები, რომლებსაც ვიცავთ.",
-    "v3.t":"ერთი პარტნიორი","v3.d":"დიზაინი, წინასაბეჭდი მომზადება, ბეჭდვა და დამუშავება ერთ სივრცეში.",
-    "about.eyebrow":"ჩვენ შესახებ","about.title":"თანამედროვე სტამბა თბილისში",
-    "about.p1":"ედვენსდ პრინტინგ ტექნოლოჯი აერთიანებს თანამედროვე საბეჭდ აღჭურვილობას და ყურადღებიან წინასაბეჭდ მომზადებას — ვამზადებთ კომერციულ ბეჭდურ პროდუქციას, შეფუთვას და სარეკლამო მასალებს ნებისმიერი ზომის ბიზნესისთვის.",
-    "about.p2":"ბეჭდვამდე ვამოწმებთ თითოეულ ფაილს, გირჩევთ მასალებსა და დამუშავებას და ყოველ ეტაპზე გაცნობებთ პროცესის შესახებ.",
-    "about.k1":"კომპანია","about.k2":"საიდ. ნომერი","about.k3":"მდებარეობა","about.k4":"ენები",
-    "about.city":"თბილისი, საქართველო","about.langs":"ქართული · ინგლისური · რუსული",
-    "svc.eyebrow":"სერვისები","svc.title":"რას ვბეჭდავთ","svc.lead":"ერთი სავიზიტო ბარათიდან დიდ ტირაჟებამდე.",
-    "s1.t":"ოფსეტური ბეჭდვა","s1.d":"კატალოგები, ბროშურები, ჟურნალები, ფლაერები და საკანცელარიო პროდუქცია დიდი ტირაჟით, სტაბილური ხარისხით.",
-    "s2.t":"ციფრული ბეჭდვა","s2.d":"სწრაფი მცირე ტირაჟები და პერსონალიზებული ბეჭდვა — სავიზიტოები, ფლაერები, მოსაწვევები, მენიუები.",
-    "s3.t":"ფართოფორმატიანი ბეჭდვა","s3.d":"ბანერები, პოსტერები, როლაპები, აბრები და ინტერიერის გრაფიკა ღონისძიებებისა და მაღაზიებისთვის.",
-    "s4.t":"შეფუთვა და ეტიკეტები","s4.d":"ყუთები, ბრენდირებული შეფუთვა და თვითწებვადი ეტიკეტები ნებისმიერი ფორმის პროდუქტისთვის.",
-    "s5.t":"დიზაინი და წინასაბეჭდი მომზადება","s5.d":"მაკეტირება, ფაილების მომზადება, ფერების სეპარაცია და საცდელი ანაბეჭდი.",
-    "s6.t":"დამუშავება","s6.d":"ჭრა, შტანცირება, ლამინირება, UV ლაქი, ფოლგით ტვიფვრა და აკინძვა.",
-    "proc.eyebrow":"პროცესი","proc.title":"როგორ ვმუშაობთ",
-    "p1.t":"შეკვეთა და ფასი","p1.d":"მოგვიყევით პროექტის შესახებ — შემოგთავაზებთ მასალას, ფორმატს და ფასს.",
-    "p2.t":"ფაილის შემოწმება","p2.d":"ვამოწმებთ ფაილებს და ვამზადებთ საცდელ ანაბეჭდს დასამტკიცებლად.",
-    "p3.t":"ბეჭდვა","p3.d":"წარმოება იმ აღჭურვილობაზე, რომელიც საუკეთესოდ შეესაბამება ტირაჟს და ბიუჯეტს.",
-    "p4.t":"დამუშავება და მიწოდება","p4.d":"საბოლოო დამუშავება, შეფუთვა და მიწოდება შეთანხმებულ დღეს.",
-    "c.eyebrow":"კონტაქტი","c.title":"განვიხილოთ თქვენი პროექტი","c.lead":"გამოგვიგზავნეთ დეტალები და დაგიკავშირდებით ფასით.",
-    "c.phone":"ტელეფონი","c.addr":"მისამართი","c.hours":"სამუშაო საათები",
-    "c.address":"ნინო და ილია ნაკაშიძეების ქ. N1, კრწანისის რაიონი, თბილისი",
-    "c.hoursv":"ორშ–პარ, 10:00–19:00",
-    "f.name":"სახელი","f.contact":"ტელეფონი ან ელ-ფოსტა","f.type":"რა გჭირდებათ?","f.msg":"დეტალები",
-    "f.msgph":"რაოდენობა, ფორმატი, ქაღალდი, ვადა…","f.send":"მოთხოვნის გაგზავნა","f.id":"ს/კ"
-  },
-  ru:{
-    company:"ООО «Эдвансд Принтинг Текнолоджи»",
-    "nav.about":"О нас","nav.services":"Услуги","nav.process":"Как мы работаем","nav.contact":"Контакты",
-    "hero.eyebrow":"Типография · Тбилиси, Грузия",
-    "hero.title":"Печать <em>точно в цель.</em>",
-    "hero.lead":"Офсетная, цифровая и широкоформатная печать, упаковка и этикетки — от проверки макета до готовой продукции, с точным цветом и соблюдением сроков.",
-    "hero.cta1":"Рассчитать стоимость","hero.cta2":"Наши услуги",
-    "v1.t":"Точный цвет","v1.d":"Управление цветом и цветопроба — тираж совпадает с тем, что вы утвердили.",
-    "v2.t":"Соблюдаем сроки","v2.d":"Понятные сроки, согласованные заранее, — и выполненные.",
-    "v3.t":"Один партнёр","v3.d":"Дизайн, допечатная подготовка, печать и постпечатная обработка в одном месте.",
-    "about.eyebrow":"О нас","about.title":"Современная типография в Тбилиси",
-    "about.p1":"Advanced Printing Technology сочетает современное печатное оборудование и тщательную допечатную подготовку: мы выпускаем коммерческую печатную продукцию, упаковку и рекламные материалы для бизнеса любого масштаба.",
-    "about.p2":"Проверяем каждый файл перед печатью, консультируем по материалам и отделке и держим вас в курсе на каждом этапе.",
-    "about.k1":"Компания","about.k2":"Идент. номер","about.k3":"Город","about.k4":"Языки",
-    "about.city":"Тбилиси, Грузия","about.langs":"грузинский · английский · русский",
-    "svc.eyebrow":"Услуги","svc.title":"Что мы печатаем","svc.lead":"От одной визитки до крупных тиражей.",
-    "s1.t":"Офсетная печать","s1.d":"Каталоги, буклеты, журналы, листовки и бланки большими тиражами со стабильным качеством.",
-    "s2.t":"Цифровая печать","s2.d":"Быстрые малые тиражи и персонализация — визитки, флаеры, приглашения, меню.",
-    "s3.t":"Широкоформатная печать","s3.d":"Баннеры, постеры, ролл-апы, вывески и интерьерная графика для мероприятий и ритейла.",
-    "s4.t":"Упаковка и этикетки","s4.d":"Коробки, брендированная упаковка и самоклеящиеся этикетки для продукции любой формы.",
-    "s5.t":"Дизайн и допечатная подготовка","s5.d":"Вёрстка, подготовка файлов, цветоделение и цветопроба перед печатью.",
-    "s6.t":"Постпечатная обработка","s6.d":"Резка, вырубка, ламинация, УФ-лак, тиснение фольгой и переплёт.",
-    "proc.eyebrow":"Процесс","proc.title":"Как мы работаем",
-    "p1.t":"Заявка и расчёт","p1.d":"Расскажите о задаче — подберём материалы, формат и назовём цену.",
-    "p2.t":"Проверка и цветопроба","p2.d":"Проверяем файлы и готовим пробу на утверждение.",
-    "p3.t":"Печать","p3.d":"Производство на оборудовании, оптимальном для тиража и бюджета.",
-    "p4.t":"Отделка и доставка","p4.d":"Постпечатная обработка, упаковка и доставка в согласованный срок.",
-    "c.eyebrow":"Контакты","c.title":"Обсудим ваш проект","c.lead":"Пришлите детали — мы свяжемся с вами и рассчитаем стоимость.",
-    "c.phone":"Телефон","c.addr":"Адрес","c.hours":"Часы работы",
-    "c.address":"ул. Нино и Ильи Накашидзе, 1, Крцанисский район, Тбилиси",
-    "c.hoursv":"Пн–Пт, 10:00–19:00",
-    "f.name":"Имя","f.contact":"Телефон или email","f.type":"Что нужно напечатать?","f.msg":"Детали",
-    "f.msgph":"Тираж, формат, бумага, сроки…","f.send":"Отправить заявку","f.id":"ИН"
-  }
-};
-const TITLES={ka:"Advanced Printing Technology — სტამბა თბილისში",en:"Advanced Printing Technology — Printing house in Tbilisi",ru:"Advanced Printing Technology — Типография в Тбилиси"};
-
-function setLang(l){
-  const d=T[l]; document.documentElement.lang=l; document.title=TITLES[l];
-  document.querySelectorAll("[data-i18n]").forEach(e=>e.textContent=d[e.dataset.i18n]);
-  document.querySelectorAll("[data-i18n-html]").forEach(e=>e.innerHTML=d[e.dataset.i18nHtml]);
-  document.querySelectorAll("[data-i18n-ph]").forEach(e=>e.placeholder=d[e.dataset.i18nPh]);
-  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("active",b.dataset.lang===l));
-  try{localStorage.setItem("apt-lang",l)}catch(e){}
-}
-document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 document.querySelectorAll("#menu a").forEach(a=>a.onclick=()=>document.getElementById("menu").classList.remove("open"));
-let saved; try{saved=localStorage.getItem("apt-lang")}catch(e){}
-setLang(saved||(navigator.language||"ka").slice(0,2).replace(/^(?!en|ru).*/,"ka"));
 document.getElementById("yr").textContent=new Date().getFullYear();
 
-// Форма открывает почтовый клиент. Для продакшена подключить Formspree / свой backend.
+// Form opens the mail client. For production connect Formspree or a backend.
 document.getElementById("quote").onsubmit=e=>{
   e.preventDefault(); const f=new FormData(e.target);
   const body=`${f.get("name")}\n${f.get("contact")}\n${f.get("type")}\n\n${f.get("msg")}`;
