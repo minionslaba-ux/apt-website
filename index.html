@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
 <title>Advanced Printing Technology — Printing house in Tbilisi</title>
 <meta name="description" content="Advanced Printing Technology LLC — offset, digital and large-format printing, packaging, labels, design and prepress in Tbilisi, Georgia.">
 <link rel="icon" href="assets/favicon.png">
@@ -117,6 +118,9 @@
   .placeholder{border-bottom:1px dashed #777}
   form{background:#1d1d1d;padding:36px;display:grid;gap:16px}
   label{font-size:.82rem;color:#b9b9b4;display:grid;gap:6px}
+  input,select{min-height:48px}
+  input,select,textarea{width:100%;min-width:0}
+  form>*,.row2>*,label{min-width:0}
   input,textarea,select{font:inherit;font-size:1rem;color:#fff;background:#141414;border:1px solid #333;padding:.85rem 1rem;outline:none;transition:.2s}
   input:focus,textarea:focus,select:focus{border-color:var(--c)}
   textarea{min-height:130px;resize:vertical}
@@ -147,22 +151,87 @@
   footer{background:#0c0c0c;color:#8d8d88;font-size:.85rem;padding:36px 0}
   .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
 
+  section[id]{scroll-margin-top:80px}
+  .hero-grid>*,.about-grid>*,.contact-grid>*,.steps>*,.svc{min-width:0}
+  h1,h2,h3,p,dd,li,.info-list span{overflow-wrap:break-word}
+  .call-fab{display:none}
+
+  /* Tablet & phone */
   @media (max-width:900px){
     section{padding:72px 0}
-    .hero{padding:70px 0 80px}
+    .hero{padding:64px 0 72px}
     .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:44px}
-    .reg{max-width:300px}
-    .values-grid,.svc-grid{grid-template-columns:1fr}
-    .value{border-right:0;border-bottom:1px solid #2c2c2c}
+    .reg{max-width:260px}
+    .svc-grid{grid-template-columns:1fr}
     .steps{grid-template-columns:1fr 1fr}
     .step::after{display:none}
-    .nav ul{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;flex-direction:column;padding:20px 24px;gap:18px;border-bottom:1px solid var(--line)}
+    .nav{height:68px}
+    .nav ul{display:none;position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;padding:8px 24px 16px;gap:0;border-bottom:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.08)}
     .nav ul.open{display:flex}
-    .burger{display:block}
+    .nav ul li{border-bottom:1px solid var(--line)}
+    .nav ul li:last-child{border-bottom:0}
+    .nav ul a{display:block;padding:14px 0;font-size:1.05rem}
+    .nav ul a::after{display:none}
     .nav .logo img{height:38px}
+    .nav-right{gap:10px}
+    .lang button{min-width:44px;min-height:40px;font-size:.85rem}
+    .burger{display:flex;align-items:center;justify-content:center;width:44px;height:44px;font-size:1.5rem;line-height:1;color:var(--ink)}
+    section[id]{scroll-margin-top:68px}
+    .info-list a{display:inline-block;padding:8px 0}
+    .map-link{padding:10px 0}
+    .foot button{padding:10px 0}
+    .call-fab{display:flex;align-items:center;gap:8px;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:90;background:var(--green);color:#fff;text-decoration:none;font-weight:700;font-size:.95rem;padding:0 20px 0 16px;height:52px;border-radius:26px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+    .call-fab svg{width:20px;height:20px}
+    body.ck-open .call-fab{display:none}
+    footer{padding-bottom:calc(88px + env(safe-area-inset-bottom))}
   }
-  @media (min-width:600px) and (max-width:900px){.svc-grid{grid-template-columns:1fr 1fr}}
-  @media (max-width:520px){.steps,.row2{grid-template-columns:1fr}.info-list li{grid-template-columns:1fr;gap:4px}}
+  /* Tablet only */
+  @media (min-width:600px) and (max-width:900px){
+    .svc-grid{grid-template-columns:1fr 1fr}
+    .values-grid{grid-template-columns:repeat(3,1fr)}
+    .value{padding:32px 22px}
+  }
+  /* Phone */
+  @media (max-width:599px){
+    .values-grid{grid-template-columns:1fr}
+    .value{padding:26px 22px 26px;border-right:0;border-bottom:1px solid #2c2c2c;display:grid;grid-template-columns:14px 1fr;column-gap:16px}
+    .value i{grid-row:span 2;margin:6px 0 0}
+    .value:last-child{border-bottom:0}
+  }
+  @media (max-width:520px){
+    .wrap{padding:0 20px}
+    section{padding:56px 0}
+    h2{font-size:1.75rem}
+    .lead{font-size:1rem}
+    .hero{padding:44px 0 52px}
+    .hero h1{font-size:2.4rem;margin:.8rem 0 1rem}
+    .hero .lead{margin-bottom:1.6rem}
+    .hero-actions{flex-direction:column}
+    .hero-actions .btn{justify-content:center}
+    .reg,.dots{display:none}
+    .hero-grid{gap:0}
+    .about-grid,.contact-grid{gap:32px}
+    .about-card{padding:24px 20px}
+    .about-card dl{gap:10px 16px;font-size:.9rem}
+    .svc-grid{margin-top:32px}
+    .svc{padding:24px 20px 26px;display:grid;grid-template-columns:44px 1fr;column-gap:16px;align-items:start}
+    .svc .num{grid-column:2}
+    .svc svg{grid-row:1 / span 3;grid-column:1;margin:2px 0 0;width:40px;height:40px}
+    .svc h3,.svc p{grid-column:2}
+    .svc h3{margin:.2rem 0 .4rem;font-size:1.1rem}
+    .steps{grid-template-columns:1fr;gap:22px;margin-top:32px}
+    .step{padding-top:0;padding-left:64px;min-height:44px}
+    .step::before{font-size:2rem;top:-4px}
+    .row2{grid-template-columns:1fr}
+    form{padding:22px 18px}
+    .info-list{margin-top:18px}
+    .info-list li{grid-template-columns:1fr;gap:2px;padding:14px 0}
+    .map-wrap{margin-top:40px}
+    .map{height:260px}
+    .foot{flex-direction:column;gap:10px}
+    .cookie{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));padding:16px}
+    .cookie p{font-size:.85rem}
+  }
 </style>
 </head>
 <body>
@@ -182,7 +251,7 @@
       <div class="lang" role="group" aria-label="Language">
         <button data-lang="en">EN</button><button data-lang="ka">ქა</button>
       </div>
-      <button class="burger" aria-label="Menu" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+      <button class="burger" id="burger" aria-label="Menu" aria-controls="menu" aria-expanded="false">☰</button>
     </div>
   </div>
 </header>
@@ -339,6 +408,8 @@
   </div>
 </footer>
 
+<a class="call-fab" href="tel:+995591990535" aria-label="Call +995 591 99 05 35"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span data-i18n="fab.call">Call</span></a>
+
 <div class="cookie" id="cookie" role="dialog" aria-live="polite" aria-label="Cookies">
   <p data-i18n="ck.text">We use cookies only for the embedded Google Map. You can accept them or continue without — the map will then not load until you allow it.</p>
   <div class="btns">
@@ -384,7 +455,7 @@ const T = {
     "f.msgph":"Quantity, format, paper, deadline…","f.send":"Send request","f.id":"ID",
     "f.sending":"Sending…","f.ok":"Thank you! Your request has been sent. We will contact you shortly.","f.err":"Sorry, the request could not be sent. Please call us or write to info@apt-print.com.",
     "map.note":"The map is provided by Google and uses cookies.","map.show":"Show map","map.open":"Open in Google Maps ↗",
-    "ck.text":"We use cookies only for the embedded Google Map. You can accept them or continue without — the map will then not load until you allow it.","ck.yes":"Accept","ck.no":"Decline","ck.settings":"Cookie settings"
+    "ck.text":"We use cookies only for the embedded Google Map. You can accept them or continue without — the map will then not load until you allow it.","ck.yes":"Accept","ck.no":"Decline","ck.settings":"Cookie settings","fab.call":"Call"
   },
   ka:{
     company:"შპს ედვენსდ პრინტინგ ტექნოლოჯი",
@@ -421,7 +492,7 @@ const T = {
     "f.msgph":"რაოდენობა, ფორმატი, ქაღალდი, ვადა…","f.send":"მოთხოვნის გაგზავნა","f.id":"ს/კ",
     "f.sending":"იგზავნება…","f.ok":"გმადლობთ! თქვენი მოთხოვნა გაიგზავნა. მალე დაგიკავშირდებით.","f.err":"სამწუხაროდ, მოთხოვნა ვერ გაიგზავნა. დაგვირეკეთ ან მოგვწერეთ info@apt-print.com-ზე.",
     "map.note":"რუკას უზრუნველყოფს Google და ის იყენებს cookie-ფაილებს.","map.show":"რუკის ჩვენება","map.open":"გახსნა Google Maps-ში ↗",
-    "ck.text":"cookie-ფაილებს ვიყენებთ მხოლოდ ჩაშენებული Google რუკისთვის. შეგიძლიათ დაეთანხმოთ ან გააგრძელოთ მათ გარეშე — ამ შემთხვევაში რუკა არ ჩაიტვირთება, სანამ არ დაუშვებთ.","ck.yes":"თანხმობა","ck.no":"უარი","ck.settings":"cookie-ს პარამეტრები"
+    "ck.text":"cookie-ფაილებს ვიყენებთ მხოლოდ ჩაშენებული Google რუკისთვის. შეგიძლიათ დაეთანხმოთ ან გააგრძელოთ მათ გარეშე — ამ შემთხვევაში რუკა არ ჩაიტვირთება, სანამ არ დაუშვებთ.","ck.yes":"თანხმობა","ck.no":"უარი","ck.settings":"cookie-ს პარამეტრები","fab.call":"დარეკვა"
   }
 };
 const TITLES={ka:"Advanced Printing Technology — სტამბა თბილისში",en:"Advanced Printing Technology — Printing house in Tbilisi"};
@@ -435,7 +506,13 @@ function setLang(l){
   try{localStorage.setItem("apt-lang",l)}catch(e){}
 }
 document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
-document.querySelectorAll("#menu a").forEach(a=>a.onclick=()=>document.getElementById("menu").classList.remove("open"));
+const menu=document.getElementById("menu"), burger=document.getElementById("burger");
+const setMenu=open=>{menu.classList.toggle("open",open);burger.setAttribute("aria-expanded",open);burger.textContent=open?"✕":"☰"};
+burger.onclick=e=>{e.stopPropagation();setMenu(!menu.classList.contains("open"))};
+menu.querySelectorAll("a").forEach(a=>a.onclick=()=>setMenu(false));
+document.addEventListener("click",e=>{if(menu.classList.contains("open")&&!menu.contains(e.target))setMenu(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
+window.addEventListener("resize",()=>{if(innerWidth>900)setMenu(false)});
 let saved; try{saved=localStorage.getItem("apt-lang")}catch(e){}
 setLang(saved==="ka"?"ka":"en");
 document.getElementById("yr").textContent=new Date().getFullYear();
@@ -455,6 +532,7 @@ document.getElementById("ckYes").onclick=()=>{setConsent("granted");ck.classList
 document.getElementById("ckNo").onclick=()=>{setConsent("denied");ck.classList.remove("show")};
 document.getElementById("mapShow").onclick=()=>{setConsent("granted");ck.classList.remove("show");loadMap()};
 document.getElementById("cookieSettings").onclick=()=>ck.classList.add("show");
+new MutationObserver(()=>document.body.classList.toggle("ck-open",ck.classList.contains("show"))).observe(ck,{attributes:true,attributeFilter:["class"]});
 const c0=getConsent(); if(c0==="granted") loadMap(); else if(c0!=="denied") ck.classList.add("show");
 
 // Form is sent through FormSubmit (formsubmit.co) to the company inbox.
