@@ -851,6 +851,33 @@ html[lang="ka"] .sm-text{font-weight:600;font-size:clamp(1.6rem,3.4vw,3.2rem);li
   .value::after{left:0;top:38px}
   .value:first-child::after{top:6px}
 }
+
+/* stats: same language as the values row, on dark */
+.stats{border-top:1px solid #1c1c1c;border-bottom:1px solid #1c1c1c}
+.stats-grid{gap:0;counter-reset:st}
+.stat,.stat:nth-child(2),.stat:nth-child(3),.stat:nth-child(4){border-left:1px solid #232323;padding:0 clamp(20px,3vw,48px);position:relative}
+.stat:first-child{border-left:0;padding-left:0}
+.stat:last-child{padding-right:0}
+.stat::before{content:"";display:block;width:44px;height:2px;background:var(--c,var(--y));margin-bottom:34px;transform-origin:left;transition:transform 1.2s var(--ease)}
+.stat:nth-child(1){--c:#00A3E0}.stat:nth-child(2){--c:#E6007E}.stat:nth-child(3){--c:#FFE100}.stat:nth-child(4){--c:#fff}
+@media (hover:hover){.stat:hover::before{transform:scaleX(1.8)}}
+.stat b{font-family:var(--serif);font-weight:500;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1;font-size:clamp(4rem,7.4vw,7rem);line-height:.9;letter-spacing:-.02em;margin-bottom:1.1rem;gap:8px;background:linear-gradient(180deg,#fff 40%,#9a9a94 120%);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[lang="en"] .stat b{font-stretch:100%}
+.stat b small{font-family:var(--serif);font-style:italic;font-size:.34em;letter-spacing:0}
+html[lang="ka"] .stat b small{font-style:normal;font-size:.28em}
+.stat span{color:#8f8f89;font-size:.98rem;line-height:1.65;max-width:24ch}
+@media (max-width:900px){
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 0}
+  .stat:nth-child(3){border-left:0;padding-left:0}
+  .stat:nth-child(2),.stat:nth-child(4){padding-right:0}
+}
+@media (max-width:560px){
+  .stats-grid{gap:44px 0}
+  .stat,.stat:nth-child(2),.stat:nth-child(3),.stat:nth-child(4){padding:0 0 0 18px}
+  .stat:nth-child(odd){padding-left:0;padding-right:14px}
+  .stat b{font-size:3.4rem}
+  .stat::before{margin-bottom:22px}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 <script>try{if(localStorage.getItem("apt-lang")==="ka"){document.documentElement.lang="ka";document.documentElement.classList.add("lang-wait")}}catch(e){}</script>
