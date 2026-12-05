@@ -563,6 +563,50 @@ html.motion .card-stage:not(.touched) .bcard{animation:sway 7s ease-in-out infin
   .wa-fab svg{width:30px;height:30px}
   body.ck-open .wa-fab{display:none}
 }
+
+/* ===== polish: foil, glass, grain, sheen, spotlight ===== */
+::selection{background:var(--y);color:#141414}
+.foil{background:linear-gradient(100deg,#9a6f1e 0%,#e7c25e 16%,#fff6cf 26%,#d6a83c 38%,#8a6219 50%,#d6a83c 62%,#fff1bd 74%,#c8952d 86%,#9a6f1e 100%);background-size:260% 100%;background-position:0 0;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding-right:.04em}
+html.motion .foil{animation:foil 7s ease-in-out 1.6s infinite}
+@keyframes foil{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+
+/* glass header with a CMYK hairline */
+header{background:rgba(11,11,11,.97);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border-bottom:0}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,#00A3E0 15%,#E6007E 38%,#FFE100 62%,#1E7A33 85%,transparent);opacity:.9}
+
+/* paper grain on dark surfaces */
+.hero,.dark,.contact,footer,.ticker{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E")}
+.contact form{background-image:radial-gradient(420px circle at var(--mx,50%) var(--my,-30%),rgba(255,255,255,.07),transparent 45%)}
+
+/* moving light behind the sheet */
+.bed{position:relative;overflow:hidden;isolation:isolate;background:#141414}
+.bed::before{content:"";position:absolute;inset:-25%;z-index:-1;background:radial-gradient(34% 30% at 32% 34%,rgba(0,163,224,.30),transparent 70%),radial-gradient(30% 28% at 74% 72%,rgba(230,0,126,.26),transparent 70%),radial-gradient(24% 22% at 72% 24%,rgba(255,225,0,.16),transparent 70%),radial-gradient(40% 40% at 50% 50%,rgba(255,255,255,.04),transparent 70%)}
+.bed::after{content:"";position:absolute;inset:0;z-index:-1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E");pointer-events:none}
+html.motion .bed::before{animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate(-4%,-3%) rotate(0deg)}50%{transform:translate(3%,2%) rotate(8deg)}100%{transform:translate(-2%,4%) rotate(-6deg)}}
+
+/* button sheen */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:50%;z-index:1;pointer-events:none;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg) translateX(0);opacity:0}
+@media (hover:hover){.btn:hover::after{opacity:1;transform:skewX(-18deg) translateX(420%);transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .1s}}
+.hero .btn-primary,.calc-send,form .btn{box-shadow:0 10px 30px -12px rgba(255,255,255,.35)}
+
+/* metallic headings and numbers on dark */
+.dark h2,.contact h2{background:linear-gradient(180deg,#fff 35%,#a9a9a3 120%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat b{background:linear-gradient(180deg,#fff 30%,#8d8d87 110%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* cursor spotlight on dark cards */
+.work{background:radial-gradient(360px circle at var(--mx,50%) var(--my,-40%),rgba(255,255,255,.08),transparent 45%),#161616;position:relative}
+.work::after{content:"";position:absolute;inset:-1px;pointer-events:none;border:1px solid transparent;background:radial-gradient(240px circle at var(--mx,50%) var(--my,-40%),rgba(255,225,0,.55),transparent 60%) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .3s}
+@media (hover:hover){.work:hover::after{opacity:1}}
+
+/* light sections: softer, layered shadows */
+.svc,.faq-list>div{box-shadow:0 1px 0 rgba(20,20,20,.04),0 12px 30px -18px rgba(20,20,20,.18)}
+.spec{box-shadow:0 24px 50px -30px rgba(20,20,20,.35)}
+
+/* footer wordmark */
+.foot-mark{margin-top:56px;font-weight:800;font-size:clamp(3.6rem,15.5vw,13.5rem);line-height:.82;letter-spacing:-.045em;font-stretch:125%;white-space:nowrap;text-align:center;user-select:none;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 85%);-webkit-background-clip:text;background-clip:text;color:transparent;overflow:hidden}
+@media (prefers-reduced-motion:reduce){.foil,.bed::before{animation:none!important}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 <script>try{if(localStorage.getItem("apt-lang")==="ka"){document.documentElement.lang="ka";document.documentElement.classList.add("lang-wait")}}catch(e){}</script>
@@ -592,7 +636,7 @@ html.motion .card-stage:not(.touched) .bcard{animation:sway 7s ease-in-out infin
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-text">
-        <h1 data-i18n-html="hero.title">Print that hits the mark.</h1>
+        <h1 data-i18n-html="hero.title">Print that hits the <span class="foil">mark.</span></h1>
         <p class="lead" data-i18n="hero.lead">A printing house in Tbilisi for business print, packaging and large format. We check every file, match the colour you approved and deliver on the agreed date.</p>
         <div class="hero-actions">
           <a href="#contact" class="btn btn-primary" data-i18n="hero.cta1">Get a quote</a>
@@ -847,6 +891,7 @@ html.motion .card-stage:not(.touched) .bcard{animation:sway 7s ease-in-out infin
         </ul>
       </div>
     </div>
+    <div class="foot-mark" aria-hidden="true">apt-print</div>
     <div class="foot-bottom">© <span id="yr"></span> <span data-i18n="company">Advanced Printing Technology LLC</span></div>
   </div>
 </footer>
@@ -875,7 +920,7 @@ const T = {
     "nav.services":"Services",
     "nav.process":"How we work",
     "nav.contact":"Contact",
-    "hero.title":"Print that hits the mark.",
+    "hero.title":"Print that hits the <span class=\"foil\">mark.</span>",
     "hero.lead":"A printing house in Tbilisi for business print, packaging and large format. We check every file, match the colour you approved and deliver on the agreed date.",
     "hero.cta1":"Get a quote",
     "hero.cta2":"See services",
@@ -1028,7 +1073,7 @@ const T = {
     "nav.services":"სერვისები",
     "nav.process":"როგორ ვმუშაობთ",
     "nav.contact":"კონტაქტი",
-    "hero.title":"ბეჭდვა, რომელიც ზუსტად მიზანშია.",
+    "hero.title":"ბეჭდვა, რომელიც ზუსტად <span class=\"foil\">მიზანშია.</span>",
     "hero.lead":"სტამბა თბილისში ბიზნესისთვის: საბეჭდი პროდუქცია, შეფუთვა და ფართოფორმატიანი ბეჭდვა. ვამოწმებთ ყველა ფაილს, ვიცავთ დამტკიცებულ ფერს და ვაბარებთ შეთანხმებულ დღეს.",
     "hero.cta1":"ფასის გაგება",
     "hero.cta2":"სერვისები",
@@ -1395,6 +1440,12 @@ const c0=getConsent(); if(c0==="granted") loadMap(); else if(c0!=="denied") ck.c
     addEventListener("pointerdown",stop);addEventListener("keydown",stop);addEventListener("touchstart",stop,{passive:true});
     document.addEventListener("click",e=>{if(e.target.closest("a[href^='#'],#toTop,#toNext,.story-steps button")) stop()},true);
   }
+}
+
+// Spotlight that follows the pointer on dark cards and the form
+if(matchMedia("(hover:hover) and (pointer:fine)").matches){
+  document.querySelectorAll(".work, .contact form").forEach(el=>el.addEventListener("pointermove",e=>{
+    const r=el.getBoundingClientRect();el.style.setProperty("--mx",(e.clientX-r.left)+"px");el.style.setProperty("--my",(e.clientY-r.top)+"px")}));
 }
 
 // Scroll arrows: up = back to top, down = next section.
